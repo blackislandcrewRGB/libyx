@@ -1,0 +1,49 @@
+name: Bug report
+description: Something in Libyx does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This page is public. Do not attach books and never paste an API key.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Libyx version
+      placeholder: 0.4.8
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Operating system
+      options:
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Windows
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Provider and model
+      description: If it concerns a translation.
+  - type: textarea
+    id: shape
+    attributes:
+      label: About the book
+      description: Its shape, not its title or contents. For example "EPUB, 40 chapters, many footnotes".
+  - type: checkboxes
+    id: clean
+    attributes:
+      label: Before you send
+      options:
+        - label: I have not included an API key, a book or text from one.
+          required: true

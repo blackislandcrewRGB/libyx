@@ -1,0 +1,40 @@
+name = "libyx-status"
+main = "src/index.js"
+compatibility_date = "2026-09-04"
+
+# NO [triggers]. There was a `*/5 * * * *` here and Cloudflare never once
+# delivered it — measured 2026-09-04, and the negative is the whole reason this
+# comment exists rather than a cron line:
+#
+#   * registered 12:09:32 and confirmed present on the script through all seven
+#     deploys; version 7 at 100 %, no stale version taking traffic;
+#   * the script exports `scheduled` (checked on every deploy by check.mjs);
+#   * observability at 100 % sampling recorded ONE distinct trigger value in six
+#     hours — `GET /status.json`. Not one scheduled event, ever, and no errors;
+#   * changed to `* * * * *` and went quiet for three minutes: four boundaries
+#     passed, timestamp unmoved;
+#   * enabled the workers.dev subdomain in case the absent surface mattered:
+#     three more minutes, timestamp unmoved. Reverted.
+#
+# So the writer is the read path in src/index.js (`STALE_AFTER_SECONDS`), which
+# was built as the fallback and turned out to be the better fit anyway: reads
+# happen about once per app launch, so it rebuilds when someone actually wants
+# an answer instead of 288 times a day regardless.
+#
+# Re-adding this is two lines if Cloudflare ever starts delivering. Leaving a
+# schedule in place that does nothing is what would be dangerous — the next
+# reader would take it for a freshness guarantee and could reasonably decide
+# the read-path rebuild is redundant. It is not; it is the only writer.
+
+[[kv_namespaces]]
+binding = "LIBYX_STATUS"
+# Created 2026-09-04. Holds exactly one key, `status.json` — the assembled
+# file. Nothing about any user is ever written here.
+id = "your-kv-namespace-id"
+
+# Served at libyx.app/status.json, beside news.json and updates/latest.json —
+# and, like them, its own file with its own failure mode. A broken status feed
+# must not be able to touch the updater manifest (D-541).
+[[routes]]
+pattern = "libyx.app/status.json"
+zone_name = "libyx.app"

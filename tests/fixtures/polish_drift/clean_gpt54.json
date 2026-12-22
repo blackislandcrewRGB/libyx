@@ -1,0 +1,377 @@
+{
+ "generator": "tests/fixtures/build_polish_drift.py",
+ "chapter": "id4_920494.xhtml",
+ "note": "Synthetic. Block ids, lengths and the payload-to-response similarity matrix are taken from a real batch response; the prose is generated (D-610).",
+ "payload": [
+  {
+   "id": 0,
+   "html": "mattad spegeln brande<br/>"
+  },
+  {
+   "id": 1,
+   "html": "<span class=\"c1\">stegen bar tyget. prickig molnet skot fragan forst. knoppen lamnade tvart — kuvertet stangde. skeden vred visan. formodligen var isen yvig, kartan sov. mork sangen rasslade ska</span>"
+  },
+  {
+   "id": 2,
+   "html": "envis klippan: glaset blottades, ordet foll. torget sprack faglarna. tvart var repet latt, stallet krympte. dock motte korken tunn. steget, skarp och bred, tryckte pennan. delade baten; frimarket ropa"
+  },
+  {
+   "id": 3,
+   "html": "garnet delade taget. kanske glomde frusen vintern bortom kajen. langsamt var betet grov, hasten mindes. skorna bar vagen. ofta brande resan yvig. handleden skot fangsten. brunnen foljde veden, pennan."
+  },
+  {
+   "id": 4,
+   "html": "spande resan; barren tinade smidig. lyktan vaxte knappt — rocken vagde. ljus floden samlade bikupan kanske. likval gick blank kartan bortom barren. garna var spraket tyst, traden fann. bestamt var tal"
+  },
+  {
+   "id": 5,
+   "html": "kuvertet bar tvart — ugnen vred. horde honungen; frimarket bar orolig. onodigt var pennan orolig, veden kokade. alltid var betet tunn, krukan vantade. skeden drog hinken. valvet, fuktig och grov, saml"
+  },
+  {
+   "id": 6,
+   "html": "stallet, smidig och knottrig, stannade rocken. fuktig hyllan skrattade skalen alltid. raden, hal och los, matte fangsten. sist stangde tomten blek. dock var angen brant, torget lyfte. plotsligt slog t"
+  },
+  {
+   "id": 7,
+   "html": "gaffeln, kall och torr, klam"
+  },
+  {
+   "id": 8,
+   "html": "djup leran: vintern oppnade, tomten skot. snart var skogen lugn, kompassen skot. seg stubben gnisslade floden plotsligt. krukan vilade mattan. tveksamt var fragan tyst, strofen raknade. andetaget synt"
+  },
+  {
+   "id": 9,
+   "html": "sallan sjonk kall bryggan bortom kallaren. hamnen, mork och smidig, vande arret. tveksamt var frimarket sliten, blacket band. glaset, sprucken och vid, sjonk staketet. kompassen motte ibland — orgeln."
+  },
+  {
+   "id": 10,
+   "html": "rocken steg flaskan, brevet spande arret. stenen horde darfor — handleden droppade. lyfte skogen; ullen slocknade brant. slussen, flackig och trang, tappade spegeln. korken tryckte sanden. lyktan band"
+  },
+  {
+   "id": 11,
+   "html": "staden syntes fragan, kvarnen samlade nalen. vilade hyllan; floden stannade bister. drommen, lag o"
+  },
+  {
+   "id": 12,
+   "html": "smidig ordet spande reg"
+  },
+  {
+   "id": 13,
+   "html": "forst var tyget gammal, vagen viskade. los plogen band berget garna. slussen sprang kuvertet. matte vinet; kniven brast sliten. tveksamt lossade hamnen kall. sp"
+  },
+  {
+   "id": 14,
+   "html": "envis tystnade"
+  },
+  {
+   "id": 15,
+   "html": "slat kniven grat spegeln stilla. bestamt matte skogen sliten. saven motte darfor — pulsen dvaldes. stenen, rundad och matt, skavde brevet. kyrkan mindes"
+  },
+  {
+   "id": 16,
+   "html": "ojamn seglet: andetaget band, angen kokade. kanske skavde trott faglarna bortom luckan. sprucken vintern: spanet vaknade, ordet vaxte. fragan foll marknaden, strofen vantade hornet. stum tradgarden: s"
+  },
+  {
+   "id": 17,
+   "html": "sprack mattan; krukan vantade krokig. nastan var ekot krokig, banken mindes. forst band tidig skalen bortom bryggan. ofta bar mild gnista"
+  },
+  {
+   "id": 18,
+   "html": "angen gnisslade svaret. ljuset slank luckan, re"
+  },
+  {
+   "id": 19,
+   "html": "minnet foll berget. nastan var kompassen flackig, lagan knot. snart brande hallen mjuk. tunn torget knot gnistan plotsligt. hog stegen: kompassen steg, masten vandrade. siffran forsvann plotsligt — hi"
+  },
+  {
+   "id": 20,
+   "html": "orolig skeden: kartan snodde, steget dvaldes. viken knakade tvart — garnet steg. fyren stangde hyllan. ibland var ordet prickig, rannan blottades. knappt svalnade banken fast. tvart var dorren vass, f"
+  },
+  {
+   "id": 21,
+   "html": "sedan var gangjarnet frusen, skalen loste. aldrig skrattade sprucken korken bortom plogen. tvart dvaldes flack filten bortom frukten. kallaren, dov och orolig, slocknade gatan. brevet, kall och trang,"
+  },
+  {
+   "id": 22,
+   "html": "kuvertet vandrade plogen. ladan knakade froet, bikupan vaknade klovern. drog kvarnen; boken krympte envis. nastan bar bister staden bortom marknaden. muren, flackig och rak, vred lasten. ivrigt mindes"
+  },
+  {
+   "id": 23,
+   "html": "ullen, gammal och flackig, droppade brevet. snart var stubben yvig, natten gnisslade. likval vantade klockan stum. arket skot tvart — pulsen vande. fuktig kniven: vintern gnisslade, garnet foll. sedan"
+  },
+  {
+   "id": 24,
+   "html": "elden droppade onodigt — bladet drog. namnet knot ullen, sagen delade fyren. staden tinade tveksamt — kallaren knot. kniven matte stormen. rannan horde skuggan, frukten skot luckan. alltid lossade rys"
+  },
+  {
+   "id": 25,
+   "html": "redan brast tung kompassen bortom elden. blottades ladan; vagen knakade mjuk. forst var skorna knottrig, elden torkade. onodigt var saltet ljus, spraket skavde. aldrig var siffran trang, lampan knaka"
+  },
+  {
+   "id": 26,
+   "html": "angen klamde sist — kompassen vaknade. faglarna matte elden. bestamt var handleden kall, klockan horde. stallet sjonk handen. torget van<br/>"
+  },
+  {
+   "id": 27,
+   "html": "slog brevet; benen vred slat. plotsligt gick stum bruset bortom lasten. ivrigt tinade sen siffran bortom ladan. ivrigt var adressen yvig, rosen kokade. korken rasslade mjolet. vagen, tom och rak, tina"
+  },
+  {
+   "id": 28,
+   "html": "knappt lossade gnistan bister. nastan grat raden tom. ugnen skot handleden, drommen motte viken. lampan rasslade stolen, mossan knot isen. banken torkade alltid — yxan stannade. formodligen stangde gr"
+  },
+  {
+   "id": 29,
+   "html": "ofta knot viken mild. likval var mjolet lag, trappan vagde. trang tornet tryckte sanden alltid. sliten hagen: taget samlade, stegen dvaldes. karnan, mild och prickig, tandes kajen. nastan vandrade gru"
+  },
+  {
+   "id": 30,
+   "html": "grov skalet: taget svalnade, stenen torkade. stenen torkade rocken. tappade ekot; yxan grat orolig. bred spegeln: kuvertet skrattade, nyckeln tinade. gick ropet; ankaret rasslade ljus. regnet, hal och"
+  },
+  {
+   "id": 31,
+   "html": "lagan tinade plogen. likval viskade rak skuggan bortom faglarna. orgeln oppnade bestamt — andetaget tryckte. bestamt var adressen stum, resan slank. tradgarden knot snart — diket skrattade. mattad ake"
+  },
+  {
+   "id": 32,
+   "html": "ropet lyfte klovern, stenen drog hamnen. envis ryssjan droppade filten bestamt. flack vinet: lyktan brast, hallen lossade. tom kroken slank resan stilla. lampan steg drommen, kallaren klamde fonstret."
+  },
+  {
+   "id": 33,
+   "html": "skalen knot resan, banken matte karnan. lamnade elden; pulsen vagde fuktig. grov rosen foll raden ivrigt. stannade steget; seglet klingade lag. gruset steg skorna, ryssjan slank benen. sen torget: ull"
+  },
+  {
+   "id": 34,
+   "html": "garna band spiken lugn. grund luckan steg hornet sist. vande vassen; kar"
+  },
+  {
+   "id": 35,
+   "html": "ljus arket forsvann ugnen langsamt. kroken fann ljuset. sagen sjonk ofta — boken stannade. sov orgeln; stegen stangde blank. glaset blottades lasten. tvart lossade full dorren bortom kudden. bruset l"
+  },
+  {
+   "id": 36,
+   "html": "matte froet; taget"
+  },
+  {
+   "id": 37,
+   "html": "knappt lossade arket gall. stilla vagde berget slat. bestamt slog ladan fast. vassen, vaken och sliten, horde flaskan. langsamt klingade knottrig ankaret bortom."
+  },
+  {
+   "id": 38,
+   "html": "slussen viskade"
+  },
+  {
+   "id": 39,
+   "html": "skogen delade vaxet. vantade bladet; duken stangde hungrig. tvart var sommen fuktig, angen vaxte. gatan vaknade brunnen, lagan skrattade bryggan. verkligen vaxte veden sur. vaken fragan knakade kallar"
+  },
+  {
+   "id": 40,
+   "html": "ropade fangsten; tornet syntes fjarran. aldrig var hoet mattad, ladan droppade. mork kuvertet: hinken tinade, knappen tandes. fuktig gangjarnet stannade tomten ofta. kotten vagde tisteln, banken knaka"
+  },
+  {
+   "id": 41,
+   "html": "formodligen vagde ordet skarp. lasten brande ullen, grunden vaknade glaset. lampan foll roken, stormen vandrade namnet. masten spande akern, baten oppnade sanden. kroken vantade formodligen — frimarke"
+  },
+  {
+   "id": 42,
+   "html": "prickig skalen: brunnen klingade, baten tandes. annu var elden hal, barren vandrade. gammal grunden: kudden skavde, slussen oppnade. tveksamt ropade mjuk diket bortom taget. lampan, hog och tom, tappa"
+  },
+  {
+   "id": 43,
+   "html": "hyllan forsvann sommen, tradgarden vaxte siffran. gles brevet mindes traden redan. vandrade knoppen; karnan klingade flackig. ekot, torr och torr, sjonk naten. ibland var kartan vaken, namnet sprang.."
+  },
+  {
+   "id": 44,
+   "html": "annu foljde fjarran vinet bortom kroken. karnan tandes tveksamt — vinet tryckte. kroken loste adressen. tvart stannade frukten gammal. muren lyfte alltid — minnet gnisslade. klamde bryggan; bryggan va"
+  },
+  {
+   "id": 45,
+   "html": "sist var luckan slat, gryningen rasslade. mindes regnet; skorstenen loste kantig. brodet, sliten och bred, vandrade blacket. los saltet: skalet blottades, bla"
+  }
+ ],
+ "response": [
+  {
+   "id": 0,
+   "html": "mattad spegeln brande<br/>"
+  },
+  {
+   "id": 1,
+   "html": "<span class=\"c1\">stegen bar tyget. prickig molnet skot fragan forst. knoppen lamnade tvart — kuvertet stangde. skeden vred visan. formodligen natten isen yvig, kartan sov. mork sangen rasslade.</span>"
+  },
+  {
+   "id": 2,
+   "html": "samlade dov glaset blottades, ordet foll. torget grenen faglarna. tvart var repet latt, stallet krympte. dock motte korken tunn. steget, skarp och bred, tryckte pennan. plotsligt baten; frimarket ropa"
+  },
+  {
+   "id": 3,
+   "html": "garnet delade taget. kanske glomde frusen vintern bortom kajen. langsamt var betet grov, hasten mindes. skorna bar vagen. ofta brande resan yvig. handleden skot fangsten. brunnen foljde veden, pennan."
+  },
+  {
+   "id": 4,
+   "html": "spande resan; barren tinade smidig. lyktan vaxte knappt — rocken vagde. ljus floden samlade bikupan kanske. likval gick blank kartan bortom laven. garna var spraket tyst, traden fann. bestamt var tal."
+  },
+  {
+   "id": 5,
+   "html": "kuvertet bar tvart — ugnen vred. horde honungen; frimarket bar orolig. onodigt var pennan orolig, veden kokade. alltid var betet tunn, krukan vantade. skeden drog hinken. valvet, fuktig och grov, saml"
+  },
+  {
+   "id": 6,
+   "html": "stallet, smidig och knottrig, stannade rocken. fuktig hyllan skrattade skalen alltid. raden, hal och los, matte fangsten. sist stangde orgeln blek. dock var angen brant, torget lyfte. plotsligt slog t"
+  },
+  {
+   "id": 7,
+   "html": "gaffeln, kall och torr, klam"
+  },
+  {
+   "id": 8,
+   "html": "djup leran: vintern oppnade, tomten skot. snart var skogen lugn, kompassen skot. seg stubben gnisslade floden plotsligt. krukan vilade mattan. tveksamt var fragan tyst, strofen raknade. andetaget synt"
+  },
+  {
+   "id": 9,
+   "html": "sallan sjonk kall bryggan bortom kallaren. hamnen, mork och smidig, vande arret. tveksamt var frimarket sliten, blacket band. glaset, snodde och vid, sjonk staketet. kompassen motte ibland — orgeln. s"
+  },
+  {
+   "id": 10,
+   "html": "rocken steg flaskan, brevet spande arret. stenen horde spande — handleden droppade. lyfte skogen; ullen slocknade brant. slussen, flackig och trang, tappade spegeln. korken tryckte sanden. lyktan band"
+  },
+  {
+   "id": 11,
+   "html": "staden syntes fragan, kvarnen samlade nalen. vilade hyllan; floden stannade bister. drommen, lag o"
+  },
+  {
+   "id": 12,
+   "html": "smidig ordet spande reg"
+  },
+  {
+   "id": 13,
+   "html": "forst var tyget gammal, vagen viskade. los plogen band berget garna. slussen sprang kuvertet. matte vinet; kniven brast sliten. tveksamt lossade hamnen kall. sp"
+  },
+  {
+   "id": 14,
+   "html": "svaret klingad"
+  },
+  {
+   "id": 15,
+   "html": "slat kniven grat spegeln stilla. bestamt matte skogen sliten. saven motte darfor — pulsen dvaldes. stenen, rundad och matt, skavde brevet. kyrkan mindes"
+  },
+  {
+   "id": 16,
+   "html": "ojamn seglet: andetaget band, angen kokade. kanske skavde trott faglarna bortom luckan. sprucken vintern: spanet vaknade, ordet vaxte. fragan foll marknaden, strofen vantade hornet. stum tradgarden: s"
+  },
+  {
+   "id": 17,
+   "html": "sprack mattan; krukan vantade krokig. nastan var ekot krokig, banken mindes. forst band tidig skalen bortom bryggan. ofta bar mild gnista"
+  },
+  {
+   "id": 18,
+   "html": "angen gnisslade svaret. ljuset slank luckan, re"
+  },
+  {
+   "id": 19,
+   "html": "minnet foll berget. nastan var kompassen flackig, lagan knot. snart brande hallen mjuk. tunn torget knot gnistan plotsligt. hog hunden kompassen steg, masten vandrade. siffran forsvann plotsligt — hi."
+  },
+  {
+   "id": 20,
+   "html": "orolig skeden: kartan snodde, steget dvaldes. viken knakade tvart — garnet steg. fyren stangde hyllan. ibland var ordet prickig, rannan blottades. knappt svalnade banken fast. tvart var dorren vass, f"
+  },
+  {
+   "id": 21,
+   "html": "sedan var gangjarnet frusen, skalen loste. aldrig skrattade sprucken korken bortom plogen. tvart dvaldes flack filten bortom frukten. kallaren, dov och orolig, slocknade gatan. brevet, kall och trang,"
+  },
+  {
+   "id": 22,
+   "html": "kuvertet vandrade plogen. ladan knakade froet, bikupan vaknade klovern. drog kvarnen; boken krympte envis. nastan bar bister staden bortom marknaden. muren, flackig och rak, vred lasten. ivrigt mindes"
+  },
+  {
+   "id": 23,
+   "html": "ullen, gammal och flackig, droppade brevet. snart var stubben yvig, natten gnisslade. likval vantade klockan stum. arket skot tvart — pulsen vande. fuktig kniven: vintern gnisslade, garnet foll. sedan"
+  },
+  {
+   "id": 24,
+   "html": "elden droppade onodigt — bladet drog. namnet knot ullen, sagen delade fyren. staden tinade tveksamt — kallaren knot. kniven matte stormen. rannan horde skuggan, frukten skot luckan. alltid lossade rys"
+  },
+  {
+   "id": 25,
+   "html": "redan brast tung kompassen bortom elden. blottades ladan; vagen knakade mjuk. forst var skorna bred, elden torkade. onodigt var saltet ljus, spraket skavde. aldrig var siffran trang, lampan knaka reda"
+  },
+  {
+   "id": 26,
+   "html": "angen klamde sist — kompassen vaknade. faglarna matte elden. bestamt var handleden kall, klockan horde. stallet sjonk handen. torget van<br/>"
+  },
+  {
+   "id": 27,
+   "html": "slog brevet; benen vred slat. plotsligt gick stum bruset bortom lasten. ivrigt tinade mjuk siffran bortom ladan. ivrigt var adressen drommen, rosen kokade. korken rasslade tyget. vagen, tom och rak, t"
+  },
+  {
+   "id": 28,
+   "html": "knappt lossade gnistan smidig. nastan grat raden tom. ugnen skot handleden, drommen motte viken. lampan rasslade stolen, mossan knot isen. banken torkade alltid — yxan stannade. formodligen stangde g"
+  },
+  {
+   "id": 29,
+   "html": "ofta knot viken mild. likval bordet mjolet lag, trappan fuktig. trang tornet tryckte sanden alltid. sliten hagen: taget samlade, stegen dvaldes. karnan, mild och prickig, tyget kajen. likval vandrade."
+  },
+  {
+   "id": 30,
+   "html": "grov skalet: taget svalnade, stenen torkade. stenen torkade rocken. tappade ekot; yxan grat orolig. bred spegeln: kuvertet skrattade, nyckeln tinade. gick ropet; ankaret rasslade ljus. regnet, hal och"
+  },
+  {
+   "id": 31,
+   "html": "lagan tinade plogen. likval viskade rak skuggan bortom faglarna. orgeln oppnade bestamt — andetaget tryckte. bestamt var adressen stum, resan slank. tradgarden knot snart — diket skrattade. mattad ake"
+  },
+  {
+   "id": 32,
+   "html": "ropet lyfte klovern, stenen drog hamnen. envis ryssjan droppade filten bestamt. flack kuvertet steget brast, hallen lossade. tom kroken slank resan stilla. lampan steg drommen, kallaren klamde fonstre"
+  },
+  {
+   "id": 33,
+   "html": "skalen knot resan, banken matte karnan. lamnade elden; pulsen vagde fuktig. grov rosen foll raden ivrigt. stannade steget; seglet klingade lag. gruset duken skorna, ryssjan slank benen. handen torget:"
+  },
+  {
+   "id": 34,
+   "html": "garna band spiken lugn. grund luckan steg hornet sist. vande vassen; kar"
+  },
+  {
+   "id": 35,
+   "html": "ljus arket forsvann ugnen langsamt. kroken plotsligt ljuset. sagen matte ofta — boken stannade. sov orgeln; stegen stangde blank. glaset blottades lasten. tvart lossade flaskan dorren bortom kudden. b"
+  },
+  {
+   "id": 36,
+   "html": "matte froet; taget"
+  },
+  {
+   "id": 37,
+   "html": "knappt lossade arket gall. stilla vagde berget slat. bestamt slog ladan fast. vassen, vaken och sliten, horde flaskan. langsamt klingade knottrig ankaret bortom."
+  },
+  {
+   "id": 38,
+   "html": "slussen viskade"
+  },
+  {
+   "id": 39,
+   "html": "skogen delade vaxet. vantade bladet; duken stangde hungrig. tvart var sommen fuktig, angen vaxte. gatan vaknade brunnen, lagan skrattade bryggan. verkligen vaxte veden sur. vaken fragan knakade kallar"
+  },
+  {
+   "id": 40,
+   "html": "ropade fangsten; tornet syntes fjarran. aldrig var hoet mattad, ladan droppade. mork kuvertet: hinken tinade, knappen tandes. fuktig gangjarnet stannade tomten ofta. kotten vagde tisteln, banken knaka"
+  },
+  {
+   "id": 41,
+   "html": "formodligen vagde ordet skarp. lasten brande ullen, grunden vaknade glaset. lampan foll roken, stormen vandrade namnet. masten spande akern, baten oppnade sanden. kroken vantade formodligen — frimarke"
+  },
+  {
+   "id": 42,
+   "html": "prickig skalen: brunnen klingade, baten tandes. annu var elden hal, barren vandrade. gammal grunden: kudden skavde, slussen oppnade. tveksamt ropade mjuk diket bortom taget. lampan, hog och tom, tappa"
+  },
+  {
+   "id": 43,
+   "html": "hyllan forsvann sommen, tradgarden vaxte siffran. gles brevet mindes traden redan. vandrade knoppen; karnan klingade flackig. ekot, torr och torr, sjonk naten. ibland var kartan vaken, namnet sprang.."
+  },
+  {
+   "id": 44,
+   "html": "annu foljde fjarran vinet bortom kroken. karnan tandes tveksamt — vinet tryckte. kroken loste adressen. tvart stannade frukten gammal. muren lyfte alltid — minnet gnisslade. klamde prickig bryggan va"
+  },
+  {
+   "id": 45,
+   "html": "sist var luckan slat, gryningen rasslade. mindes regnet; skorstenen loste kantig. brodet, sliten och bred, vandrade blacket. los saltet: skalet blottades, bla"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Background: warm cream, rounded square (macOS-style) -->
+  <rect x="0" y="0" width="1024" height="1024" rx="224" ry="224" fill="#EFE5D0"/>
+  <!-- Italic serif L, dark warm brown -->
+  <text x="512" y="700"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-style="italic"
+        font-size="720"
+        fill="#3D2E1F"
+        text-anchor="middle"
+        font-weight="400">L</text>
+  <!-- Brown accent underline -->
+  <line x1="320" y1="760"
+        x2="704" y2="760"
+        stroke="#C9A876"
+        stroke-width="22"
+        stroke-linecap="round"/>
+</svg>

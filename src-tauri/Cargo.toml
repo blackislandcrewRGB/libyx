@@ -1,0 +1,63 @@
+[package]
+name = "libyx-desktop"
+version = "0.4.8"
+description = "Translate EPUB books with your own AI provider keys"
+authors = ["The Libyx authors"]
+license = "AGPL-3.0-or-later"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "libyx_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "devtools"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-shell = "2"
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"
+tauri-plugin-single-instance = "2"
+# Used from Rust only (see the `notify_job_done` command) — a batch run tells the
+# user to go and do something else, so it has to be able to tell them it's back.
+tauri-plugin-notification = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+directories = "5"
+# "net" + "io-util" for the Send-to-e-reader LAN listener (ereader_send.rs). Both
+# were already compiled in via reqwest; naming them keeps a dependency bump
+# from silently taking them away.
+tokio = { version = "1", features = ["rt", "time", "net", "io-util"] }
+uuid = { version = "1", features = ["v4"] }
+zip    = { version = "2", default-features = false, features = ["deflate"] }
+base64 = "0.22"
+regex  = "1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# Used only by `enable_spelling_underlines_by_default` — WebKit's continuous
+# spell checking ships OFF, which leaves the editor silently unchecked until the
+# user finds a context-menu toggle. Both crates are already in the tree via
+# tauri/wry, so naming them here pulls nothing new.
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = [
+    "std", "NSUserDefaults", "NSDictionary", "NSString", "NSValue",
+] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+# Windows-only: native OS version detection for bug reports.
+# Gated by target so it doesn't pull in on macOS builds.
+os_info = { version = "3", default-features = false }
+
+[dev-dependencies]
+tempfile = "3"
+

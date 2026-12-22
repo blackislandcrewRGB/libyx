@@ -1,0 +1,89 @@
+# Secrets
+.env
+.env.*
+libyx.key
+libyx.key.pub
+
+# User-data per book (Epyx-arv; Fas 0 Blockerare 2 flyttar denna till
+# platformdirs.user_data_dir så den hamnar utanför repo-trädet — då kan
+# raden tas bort).
+work/
+
+# Python bytecode caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+
+# Build artifacts
+*.egg-info/
+build/
+dist/
+build.log
+bundled-run.log
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Frontend (Tauri / Vite / npm)
+node_modules/
+*.local
+dist-ssr/
+npm-debug.log*
+
+# Tauri build artifacts
+src-tauri/target/
+src-tauri/gen/
+src-tauri/binaries/
+src-tauri/_internal/
+
+# Spike artifacts
+spike/dist/
+spike/build/
+spike/sidecar-run.log
+
+# Generated at build time by scripts/build_app.sh; not committed.
+app/_build_info.py
+
+# Wrangler (Cloudflare Pages CLI) local cache — not committed.
+.wrangler/
+
+# Local working document — website guide source material, not versioned.
+libyx-guide.md
+
+# Release-note staging file for `git tag -a -F` — the tag message is the
+# artefact, this is just the transport.
+notes.txt
+
+# Dev-only Tauri IPC harness (generated from index.html; never committed)
+dev-harness.html
+mock.html
+
+# Claude Code, per-machine. .claude/settings.json is shared and committed;
+# this one holds whatever only one machine needs, and would otherwise show up
+# as a diff every time the other machine opens the repo. (The *.local rule
+# above does not match it — that pattern needs the .local suffix.)
+.claude/settings.local.json
+
+# Retained fingerprint artefacts (H1, session 367). A full-corpus deep run is
+# ~32 MB of JSON and a batch produces five or six of them; they are the proof a
+# later session has to be able to re-examine, so they live here rather than in
+# /tmp — where session 366's went, forcing a 405-second re-run to answer a
+# question the data already contained. Never committed. `LIBYX_FINGERPRINTS`
+# overrides the location.
+.fingerprints/
+
+# Retained epubcheck baselines (D-650). A full-corpus run is ~19 minutes of
+# JVM time and the comparison gate — per book, per error code, never increases
+# — needs the earlier arm on disk rather than re-run. Kept on their own shelf
+# rather than in `.fingerprints/` because `toc_fingerprint.py --prune` cuts
+# that directory to a total cap oldest-first and would happily delete a
+# baseline the same batch that made it. `LIBYX_EPUBCHECK` overrides.
+.epubcheck/

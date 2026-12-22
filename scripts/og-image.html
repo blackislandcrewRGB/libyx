@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!--
+  Source for website/assets/og-image.png — the social-preview card shown when
+  libyx.app is shared (Slack, Discord, X, iMessage…).
+
+  It exists as a file because the previous card was composed ad-hoc and had no
+  source, so it silently went stale: it still advertised a Polish tab removed in
+  D-529, and still said "EPUBs" after the site's own headline had become
+  "EPUBs & PDFs". Regenerating it meant rebuilding the composition from pixels.
+
+  Regenerate (renders at 2x, then downscale to the 1200x630 the og:image:width /
+  og:image:height meta tags declare — a mismatch there renders badly in some
+  scrapers):
+
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+      --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
+      --window-size=1200,630 --virtual-time-budget=4000 \
+      --screenshot=/tmp/og-2x.png "file://$PWD/scripts/og-image.html"
+
+    python3 -c "from PIL import Image; \
+      Image.open('/tmp/og-2x.png').convert('RGB').resize((1200,630), Image.LANCZOS) \
+      .save('website/assets/og-image.png','PNG',optimize=True)"
+
+  The screenshot it embeds is website/assets/screenshot.png, so refreshing that
+  and re-running the two commands keeps both images in step. Type styles mirror
+  website/style.css (--bg, --accent, --text, --muted, Fraunces italic).
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @font-face {
+    font-family: 'Fraunces';
+    src: url('../website/assets/fonts/Fraunces-Italic-VF-latin.woff2') format('woff2');
+    font-style: italic;
+    font-weight: 100 900;
+  }
+  :root {
+    --bg:        #F5EFE4;
+    --surface-2: #FFFCF5;
+    --accent:    #8A6D3B;
+    --text:      #1F1A14;
+    --muted:     #6E6557;
+    --font-serif: 'Fraunces', Georgia, serif;
+    --font-sans:  system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; }
+  body {
+    background: linear-gradient(135deg, var(--bg) 0%, var(--surface-2) 100%);
+    font-family: var(--font-sans);
+    color: var(--text);
+    overflow: hidden;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Left column ──────────────────────────────────────────────── */
+  .copy {
+    position: absolute;
+    left: 80px;
+    top: 88px;
+    width: 620px;
+    z-index: 2;
+  }
+  .wordmark {
+    display: inline-block;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 52px;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 4px;
+  }
+  h1 {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 66px;
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+    margin-top: 58px;
+  }
+  .sub {
+    font-size: 21px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin-top: 28px;
+    max-width: 540px;
+  }
+  .meta {
+    margin-top: 26px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 16px;
+    letter-spacing: 0.09em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  /* ── Tilted app screen ────────────────────────────────────────── */
+  .shot {
+    position: absolute;
+    left: 752px;
+    top: 92px;
+    width: 760px;
+    transform: rotate(-1.6deg);
+    transform-origin: top left;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow:
+      0 2px 4px rgba(31,26,20,0.05),
+      0 18px 44px rgba(31,26,20,0.16),
+      0 40px 90px rgba(31,26,20,0.10);
+    z-index: 1;
+  }
+  .shot img { display: block; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <span class="wordmark">Libyx</span>
+    <h1>Translate EPUBs<br>&amp; PDFs with AI.</h1>
+    <p class="sub">Your books, in your language — on your own<br>API key. No account, no subscription.</p>
+    <p class="meta">libyx.app · macOS &amp; Windows · Free</p>
+  </div>
+
+  <div class="shot">
+    <img src="../website/assets/screenshot.png" alt="">
+  </div>
+</body>
+</html>

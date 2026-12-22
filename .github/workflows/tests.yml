@@ -1,0 +1,67 @@
+name: Tests
+
+# Runs before a release, not after every commit.
+#
+# The first version of this workflow fired on every push to main. Measured
+# against how this repo actually moves — ~19 commits a day, 40 % of them
+# docs-only — that is ~100 runs a month to re-prove what both developer
+# machines already prove locally: the Stop hook in .claude/hooks/ runs the
+# same suite before a session can end, on macOS and on Windows.
+#
+# So the gate moved to where it can stop something expensive. A red suite here
+# means the three platform builds and the publish job never start, and nothing
+# reaches R2 or the updater endpoint. That is worth ten minutes; proving a
+# markdown heading still parses is not.
+#
+# windows-latest, not ubuntu: every platform-specific defect this project has
+# had was a Windows one (D-274, and the 137 in D-552). Running the suite on a
+# platform Libyx does not ship to would fix bugs no user can hit.
+
+on:
+  # Called by release.yml as a gate in front of the builds.
+  workflow_call:
+  # Run it by hand before tagging, from the Actions tab.
+  workflow_dispatch:
+  # Free: this repo works direct-to-main, so it only fires if someone opens a PR.
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  suite:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
+        with:
+          # The version the sidecar ships with, not the newest — this job is
+          # about what users run.
+          python-version: '3.12'
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444  # v5
+        with:
+          # 20 (what the release builds use) is too old here: 21 test files
+          # drive node with --experimental-strip-types, which arrived in 22.6.
+          node-version: '24'
+
+      - run: npm ci
+
+      # A real venv where scripts/verify.mjs looks for it, so CI runs the
+      # identical command a developer runs rather than a second definition of
+      # green that can drift from the first. Bash, not the runner's default
+      # pwsh, so this step reads the same on both platforms.
+      - name: Create the venv verify.mjs expects
+        shell: bash
+        run: |
+          python -m venv .venv
+          .venv/Scripts/python.exe -m pip install --upgrade pip
+          .venv/Scripts/python.exe -m pip install -e ".[dev]"
+
+      # --no-rust: the 212 Rust tests run on both developer machines, and the
+      # crate is compiled from scratch by the build-windows job right after
+      # this one — a second compile here would only buy wall-clock.
+      - name: npm run verify
+        shell: bash
+        run: npm run verify -- --no-rust

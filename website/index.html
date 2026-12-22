@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Libyx — Translate EPUBs and PDFs with AI</title>
+  <meta name="description" content="Drop a book, get it back in your language. Libyx translates EPUBs and PDFs into 57 languages with the AI provider you choose — on your own API keys. Nothing leaves your computer, no subscription.">
+  <link rel="canonical" href="https://libyx.app/">
+
+  <!-- Open Graph / social share -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Libyx">
+  <meta property="og:url" content="https://libyx.app/">
+  <meta property="og:title" content="Libyx — Translate EPUBs and PDFs with AI">
+  <meta property="og:description" content="Your books, in your language — on your own API key. Nothing leaves your computer, no subscription.">
+  <meta property="og:image" content="https://libyx.app/assets/og-image.png?v=20260904">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Libyx — Translate EPUBs and PDFs with AI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Libyx — Translate EPUBs and PDFs with AI">
+  <meta name="twitter:description" content="Your books, in your language — on your own API key. Nothing leaves your computer, no subscription.">
+  <meta name="twitter:image" content="https://libyx.app/assets/og-image.png?v=20260904">
+
+  <link rel="stylesheet" href="style.css?v=20260816">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/libyx-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <!-- Preload the display font used by the hero (LCP text) -->
+  <link rel="preload" href="assets/fonts/Fraunces-Italic-VF-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Structured data: a free desktop app. No aggregateRating — we have no real ratings. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Libyx",
+    "description": "Translate EPUB and PDF books into 57 languages with the AI provider you choose, on your own API key. A PDF is rebuilt into a real book first, and web articles can be collected into one. Local-first: nothing leaves your computer except the text sent to your chosen model.",
+    "url": "https://libyx.app/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "macOS 12.3+, Windows 10+",
+    "softwareVersion": "0.4.8",
+    "screenshot": "https://libyx.app/assets/screenshot.png",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "blackislandcrew"
+    }
+  }
+  </script>
+</head>
+<body>
+
+<!-- ── Header ───────────────────────────────────────────────────────── -->
+<header class="site-header">
+  <div class="inner">
+    <a href="/" class="wordmark">Libyx</a>
+    <nav aria-label="Site">
+      <ul class="site-nav">
+        <li><a href="guide.html">Guide</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="mailto:blackislandcrew+libyx@gmail.com">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ── Hero ─────────────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="inner">
+    <h1>Translate EPUBs<br>&amp; PDFs with AI.</h1>
+    <p class="hero-sub">Drop in an EPUB or a PDF, get it back in your language — ready for any e-reader. Your text goes straight to the AI provider you choose, on your own API key. No account, no subscription.</p>
+    <div class="btn-group">
+      <!-- macOS — single button: hidden by default; JS reveals it when arch is known -->
+      <a id="dl-mac-single"
+         href="https://downloads.libyx.app/Libyx_0.4.8_aarch64.dmg"
+         class="btn btn-primary" hidden>
+        <!-- Apple logo -->
+        <svg width="18" height="18" viewBox="0 0 814 1000" fill="currentColor" aria-hidden="true" focusable="false"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-57.8-155.5-127.4C46 790.7 0 663 0 541.8c0-207.5 135.4-317.1 268.1-317.1 65.2 0 119.2 43.4 160.3 43.4 39.5 0 101.1-46 176.3-46 28.5 0 130.9 2.6 198.3 99.2zm-234-181.5c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z"/></svg>
+        Download for macOS
+      </a>
+      <!-- macOS — both buttons: visible by default (no-JS / Safari / uncertain arch) -->
+      <a id="dl-mac-arm"
+         href="https://downloads.libyx.app/Libyx_0.4.8_aarch64.dmg"
+         class="btn btn-primary">
+        <!-- Apple logo -->
+        <svg width="18" height="18" viewBox="0 0 814 1000" fill="currentColor" aria-hidden="true" focusable="false"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-57.8-155.5-127.4C46 790.7 0 663 0 541.8c0-207.5 135.4-317.1 268.1-317.1 65.2 0 119.2 43.4 160.3 43.4 39.5 0 101.1-46 176.3-46 28.5 0 130.9 2.6 198.3 99.2zm-234-181.5c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z"/></svg>
+        Apple Silicon
+      </a>
+      <a id="dl-mac-intel"
+         href="https://downloads.libyx.app/Libyx_0.4.8_x64.dmg"
+         class="btn btn-secondary">
+        <!-- Apple logo -->
+        <svg width="18" height="18" viewBox="0 0 814 1000" fill="currentColor" aria-hidden="true" focusable="false"><path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-57.8-155.5-127.4C46 790.7 0 663 0 541.8c0-207.5 135.4-317.1 268.1-317.1 65.2 0 119.2 43.4 160.3 43.4 39.5 0 101.1-46 176.3-46 28.5 0 130.9 2.6 198.3 99.2zm-234-181.5c31.1-36.9 53.1-88.1 53.1-139.3 0-7.1-.6-14.3-1.9-20.1-50.6 1.9-110.8 33.7-147.1 75.8-28.5 32.4-55.1 83.6-55.1 135.5 0 7.8 1.3 15.6 1.9 18.1 3.2.6 8.4 1.3 13.6 1.3 45.4 0 102.5-30.4 135.5-71.3z"/></svg>
+        Intel Mac
+      </a>
+      <!-- Windows -->
+      <a id="dl-windows" href="https://downloads.libyx.app/Libyx_0.4.8_x64-setup.exe" class="btn btn-secondary">
+        <!-- Windows logo -->
+        <svg width="18" height="18" viewBox="0 0 88 88" fill="currentColor" aria-hidden="true" focusable="false"><path d="M0 12.402l35.687-4.86.016 34.423-35.67.204zm35.67 33.529l.028 34.453L.028 75.48.026 45.7zm4.326-39.025L87.314 0v41.527l-47.318.376zm47.329 39.349L87.314 88 40.074 81.507l-.063-34.461z"/></svg>
+        Download for Windows
+      </a>
+    </div>
+    <p class="version-line">Version <span id="version-text">0.4.8</span> &middot; macOS 12.3+ &middot; Windows 10+ &middot; Free</p>
+    <p class="hero-note">macOS is signed &amp; notarized. <a href="#windows-note">Windows shows a SmartScreen warning &mdash; what to expect &rarr;</a></p>
+  </div>
+</section>
+
+<!-- ── Screenshot ────────────────────────────────────────────────────── -->
+<section id="screenshot">
+  <div class="inner" style="text-align:center;">
+    <div class="screenshot-frame" style="max-width:800px;margin:0 auto;">
+      <picture>
+        <source srcset="assets/screenshot.webp?v=20260904" type="image/webp">
+        <img src="assets/screenshot.png?v=20260904"
+             width="1668" height="1910" fetchpriority="high" decoding="async"
+             alt="The Libyx app's Translate view — a drop zone for EPUB and PDF books, language pickers, batch or realtime speed options, and model cards grouped by provider across Anthropic, OpenAI, Google, Mistral, DeepSeek, OpenRouter and your own endpoint."
+             style="width:100%;height:auto;">
+      </picture>
+    </div>
+    <p class="screenshot-caption">The Translate view — drop a book, choose a model, start translating.</p>
+    <details class="lang-toggle">
+      <summary>57 languages</summary>
+      <p class="lang-list">Albanian, Arabic, Belarusian, Bengali, Bosnian, Bulgarian, Catalan, Croatian, Czech, Danish, Dutch, English, Estonian, Filipino, Finnish, French, Galician, German, Greek, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Mandarin (Simplified), Mandarin (Traditional), Marathi, Norwegian (Bokmål), Norwegian (Nynorsk), Persian, Polish, Portuguese (Brazil), Portuguese (Portugal), Romanian, Russian, Serbian (Cyrillic), Serbian (Latin), Slovak, Slovenian, Spanish, Swahili, Swedish, Tamil, Telugu, Thai, Turkish, Ukrainian, Urdu, Vietnamese</p>
+    </details>
+    <p class="lang-ui-note">Libyx itself is translated into 56 languages — pick yours and the whole app follows, right-to-left scripts included.</p>
+  </div>
+</section>
+
+<!-- ── Why Libyx ─────────────────────────────────────────────────────── -->
+<section id="why">
+  <div class="inner">
+    <p class="eyebrow">Why Libyx</p>
+    <h2>Built for readers, not subscribers</h2>
+    <p class="why-lead">The only packaged desktop app that translates whole books on your own API key — with batch discounts, and without ever asking you to pay for the same chapter twice.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <svg class="why-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 11.5 11.5 14 15.5 9.5"/></svg>
+        <h3>Never lose finished work</h3>
+        <p>Cancel whenever you like. Finished chapters are already saved and are never re-run — you never pay for the same text twice.</p>
+      </div>
+      <div class="why-card">
+        <svg class="why-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <h3>Half price, overnight</h3>
+        <p>Batch mode is a flat 50% off at Anthropic, OpenAI, Google and Mistral — on input, output and cached tokens alike. The app doesn’t even need to stay open.</p>
+      </div>
+      <div class="why-card">
+        <svg class="why-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></svg>
+        <h3>Runs fully local, if you want</h3>
+        <p>Point Libyx at Ollama or LM Studio on your own computer and the text never leaves your machine at all.</p>
+      </div>
+      <div class="why-card">
+        <svg class="why-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <h3>Built for consistency</h3>
+        <p>A glossary and voice profile are built first and travel with every request, helping names, tone and invented terms stay consistent from the first chapter to the last.</p>
+      </div>
+      <div class="why-card">
+        <svg class="why-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        <h3>You see the cost up front</h3>
+        <p>An estimate before you start, the actual cost per chapter while it runs — in dollars, not credits.</p>
+      </div>
+      <div class="why-card">
+        <svg class="why-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+        <h3>A real app, not a script</h3>
+        <p>Signed and notarized on macOS. No terminal, no Python environment, no account to create.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── How it works ──────────────────────────────────────────────────── -->
+<section id="how-it-works">
+  <div class="inner">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Drop your book</h3>
+        <p>Drag and drop an EPUB or a PDF. A PDF is rebuilt into a real book first — and you can read the result and correct it before anything is paid for. Nothing leaves your computer except the text sent to your chosen AI model.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Choose a model</h3>
+        <p>Claude, GPT, Gemini, Mistral, DeepSeek, or any OpenRouter model. Pick by quality and cost. Where the provider runs a batch queue, it delivers overnight at half price.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Get your translation</h3>
+        <p>A complete EPUB you can read in your reader of choice. Optional polish pass for literary quality.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Details that matter ───────────────────────────────────────────── -->
+<section id="details">
+  <div class="inner">
+    <p class="eyebrow">Under the hood</p>
+    <h2>Details that matter</h2>
+    <div class="detail-grid">
+      <div class="detail">
+        <h3><svg class="detail-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>A PDF becomes a real book first</h3>
+        <p>Libyx reads a PDF’s own typography — its columns, running heads and chapter openings — and rebuilds it as a proper EPUB before a word is translated. Proof &amp; Fix then shows you what it made, so a stray heading or a paragraph broken in half is corrected before you pay for it.</p>
+      </div>
+      <div class="detail">
+        <h3><svg class="detail-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Collect the web into one book</h3>
+        <p>Paste a link or an article and it joins a pile. When the pile is ready, bind it into a single EPUB with a cover of its own — then translate it like any other book.</p>
+      </div>
+      <div class="detail">
+        <h3><svg class="detail-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Several books at once</h3>
+        <p>A running translation no longer holds the app hostage. Start one, go elsewhere, start another — each run keeps going in the background and says where it has got to.</p>
+      </div>
+      <div class="detail">
+        <h3><svg class="detail-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Interrupted chapters rescue themselves</h3>
+        <p>When a provider returns an incomplete chapter, Libyx re-fetches just the missing pieces instead of re-running the whole book.</p>
+      </div>
+      <div class="detail">
+        <h3><svg class="detail-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Bilingual editions — even afterwards</h3>
+        <p>Keep the original alongside the translation, in the order you choose. A book you’ve already translated can be rebuilt as a bilingual edition without a new run.</p>
+      </div>
+      <div class="detail">
+        <h3><svg class="detail-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>A verdict before you spend anything</h3>
+        <p>Drop a book and Libyx maps its chapters, measures its length and estimates the cost — free, before an API key is even entered.</p>
+      </div>
+      <div class="detail">
+        <h3><svg class="detail-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Translate exactly what you pick</h3>
+        <p>Choose the chapters you want; copyright pages and other boilerplate are recognised and skipped automatically.</p>
+      </div>
+      <div class="detail">
+        <h3><svg class="detail-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>The book keeps its shape</h3>
+        <p>Chapter structure, metadata and cover carry through — and right-to-left languages get their layout flipped automatically.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Bring your own key ────────────────────────────────────────────── -->
+<section id="byok">
+  <div class="inner">
+    <h2>Bring your own API key</h2>
+    <p>Libyx is not a subscription. You pay the AI provider directly. A typical book costs under $1 in batch mode, sometimes a few dollars for the highest-quality models.</p>
+    <div class="providers">
+      <span>Anthropic</span>
+      <span class="sep">·</span>
+      <span>OpenAI</span>
+      <span class="sep">·</span>
+      <span>Google</span>
+      <span class="sep">·</span>
+      <span>Mistral</span>
+      <span class="sep">·</span>
+      <span>DeepSeek</span>
+      <span class="sep">·</span>
+      <span>OpenRouter</span>
+      <span class="sep">·</span>
+      <span>Any OpenAI-compatible endpoint</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── Platform notes ────────────────────────────────────────────────── -->
+<section id="platform-notes">
+  <div class="inner">
+    <div class="note-card windows" id="windows-note">
+      <h3>Windows users — read this first</h3>
+      <p>Windows Defender SmartScreen shows a warning the first time you run the installer. It’s expected and harmless — it appears because Libyx isn’t code-signed yet (Windows certificates are expensive and not yet in the budget), so Windows can’t recognise the publisher. To proceed:</p>
+      <ol>
+        <li>Click <strong>More info</strong> in the SmartScreen dialog.</li>
+        <li>Click <strong>Run anyway</strong>.</li>
+        <li>The app will open normally.</li>
+      </ol>
+      <p style="margin-top:0.625rem;">This warning returns with each new version and isn’t going away — Authenticode signing is a recurring annual cost that isn’t justified for a one-person project, so Libyx stays unsigned. It’s expected and doesn’t indicate anything wrong with the download. The <a href="guide.html#installation">guide</a> has more detail.</p>
+    </div>
+    <div class="note-card macos">
+      <h3>macOS — signed &amp; notarized</h3>
+      <p>The macOS version is signed with a Developer ID certificate and notarized by Apple. Gatekeeper opens it without prompts on macOS 12.3+.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── What's new (populated from /updates/latest.json; hidden until it loads) ── -->
+<section id="whats-new" hidden>
+  <div class="inner">
+    <p class="eyebrow">Actively maintained</p>
+    <h2>What’s new</h2>
+    <div class="whats-new-card">
+      <p class="whats-new-version">Version <span id="wn-version">—</span> <span class="whats-new-date" id="wn-date"></span></p>
+      <div class="whats-new-body" id="wn-body"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── From the developer ────────────────────────────────────────────── -->
+<section id="developer">
+  <div class="inner">
+    <h2>From the developer</h2>
+    <p>Libyx is a one-person project. I’ve read a lot of books in English — but I always feel closer to a story in my native Swedish, so I built the tool I wanted and use it myself, continuously. There’s no company behind it, no investors, and no plan to bolt on a subscription. Your books and your keys stay on your machine.</p>
+    <p>If you run into a problem or have a suggestion, I’d genuinely like to hear it: <a href="mailto:blackislandcrew+libyx@gmail.com">blackislandcrew+libyx@gmail.com</a>.</p>
+  </div>
+</section>
+
+<!-- ── Closing CTA ───────────────────────────────────────────────────── -->
+<section id="cta">
+  <div class="inner">
+    <h2>Your next book, in <span id="lang-cycle" aria-hidden="true">your language</span><span class="sr-only">your language</span>.</h2>
+    <p>Free to use — you only pay your AI provider, by the page.</p>
+    <a id="dl-cta" href="#hero" class="btn btn-primary cta-btn">Download Libyx</a>
+  </div>
+</section>
+
+</main>
+
+<!-- ── Footer ────────────────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="inner">
+    <span>&copy; 2026 Libyx &middot; <span id="footer-version">v0.4.8</span></span>
+    <nav class="footer-links" aria-label="Footer">
+      <a class="footer-support" href="https://ko-fi.com/blackislandcrew" target="_blank" rel="noopener">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        Support development
+      </a>
+      <a href="guide.html">Guide</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:blackislandcrew+libyx@gmail.com">blackislandcrew+libyx@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+
+
+<script>
+/* Download buttons + version display.
+ *
+ * Fetches /updates/latest.json (deployed by CI on every release) to get the
+ * current version and build all download URLs. Falls back to the static values
+ * baked into the HTML if the fetch fails (no-JS or network error).
+ *
+ * Architecture detection for macOS (Chromium-based browsers only):
+ *   "arm"  → single "Download for macOS" button → aarch64 DMG
+ *   "x86*" → single "Download for macOS" button → x64 DMG
+ *   other  → both buttons remain visible (Safari / Firefox / uncertain arch)
+ */
+(function () {
+  var BASE = "https://downloads.libyx.app/";
+
+  function buildUrls(ver) {
+    return {
+      arm:   BASE + "Libyx_" + ver + "_aarch64.dmg",
+      intel: BASE + "Libyx_" + ver + "_x64.dmg",
+      win:   BASE + "Libyx_" + ver + "_x64-setup.exe",
+    };
+  }
+
+  function applyVersion(ver, urls) {
+    var s = document.getElementById("dl-mac-single");
+    var a = document.getElementById("dl-mac-arm");
+    var i = document.getElementById("dl-mac-intel");
+    var w = document.getElementById("dl-windows");
+    var vt = document.getElementById("version-text");
+    var fv = document.getElementById("footer-version");
+    if (a)  a.href = urls.arm;
+    if (i)  i.href = urls.intel;
+    if (w)  w.href = urls.win;
+    if (s)  s.href = urls.arm; // may be overridden by detect() below
+    if (vt) vt.textContent = ver;
+    if (fv) fv.textContent = "v" + ver;
+  }
+
+  function showSingle(url) {
+    var s = document.getElementById("dl-mac-single");
+    var a = document.getElementById("dl-mac-arm");
+    var i = document.getElementById("dl-mac-intel");
+    if (!s || !a || !i) return;
+    s.href   = url;
+    s.hidden = false;
+    a.hidden = true;
+    i.hidden = true;
+  }
+
+  // Coarse OS guess for the single bottom CTA button. Mac arch stays uncertain
+  // until detect() resolves it, so a Mac CTA falls back to "#hero" (the two
+  // labelled Mac buttons) rather than risk sending an Intel Mac an arm DMG.
+  function osGuess() {
+    var ua = (navigator.userAgent || "");
+    if (/Windows/i.test(ua)) return "win";
+    if (/Mac/i.test(ua))     return "mac";
+    return null;
+  }
+
+  function setCta(url) {
+    var c = document.getElementById("dl-cta");
+    if (c && url) c.href = url;
+  }
+
+  function detect(urls) {
+    if (typeof navigator.userAgentData === "undefined") return;
+    navigator.userAgentData
+      .getHighEntropyValues(["architecture"])
+      .then(function (hints) {
+        var arch = (hints.architecture || "").toLowerCase();
+        if (arch === "arm")             { showSingle(urls.arm);  setCta(urls.arm); }
+        else if (arch.indexOf("x86") === 0) { showSingle(urls.intel); setCta(urls.intel); }
+      })
+      .catch(function () {});
+  }
+
+  function run(ver) {
+    var urls = buildUrls(ver);
+    applyVersion(ver, urls);
+    if (osGuess() === "win") setCta(urls.win);   // Windows CTA is unambiguous
+    detect(urls);                                 // may refine the Mac CTA
+  }
+
+  // ── What's new: render the latest release's summary from the manifest ──
+  function renderWhatsNew(d) {
+    if (!d || !d.notes) return;
+    var sec  = document.getElementById("whats-new");
+    var vEl  = document.getElementById("wn-version");
+    var dEl  = document.getElementById("wn-date");
+    var bEl  = document.getElementById("wn-body");
+    if (!sec || !bEl) return;
+    // notes format: "Libyx X.Y.Z\n\n<one-paragraph summary>\n\n<detailed sections>".
+    // Show the summary paragraph — the first block that isn't the version title,
+    // a ──── separator line, or an ALL-CAPS section banner. (Notes have shipped
+    // opening with both; an unbreakable separator run also forces the mobile
+    // viewport wide.) Do NOT name a version here — the publish job refuses to
+    // deploy when this file holds a version triple no rewrite rule updates, and
+    // it cannot tell a comment from a live literal. That guard is worth more
+    // than the example was.
+    var blocks = d.notes.split(/\n\n+/).map(function (s) { return s.trim(); });
+    var summary = "";
+    for (var j = 0; j < blocks.length; j++) {
+      var b = blocks[j].split("\n").filter(function (line) {
+        return !/^[─—=_-]{4,}\s*$/.test(line.trim());
+      }).join("\n").trim();
+      if (!b || /^Libyx\s+[\d.]+$/i.test(b)) continue;
+      if (b.indexOf("\n") === -1 && b === b.toUpperCase() && /[A-Z]/.test(b)) continue;
+      summary = b;
+      break;
+    }
+    if (!summary) return;
+    if (vEl) vEl.textContent = d.version || "";
+    if (dEl && d.pub_date) {
+      var dt = new Date(d.pub_date);
+      if (!isNaN(dt)) {
+        dEl.textContent = "· " + dt.toLocaleDateString("en-GB",
+          { day: "numeric", month: "long", year: "numeric" });
+      }
+    }
+    bEl.textContent = summary;
+    sec.hidden = false;
+  }
+
+  // Fetch latest version from CI-deployed manifest; fall back gracefully on error.
+  fetch("/updates/latest.json")
+    .then(function (r) { return r.json(); })
+    .then(function (d) { run(d.version); renderWhatsNew(d); })
+    .catch(function () {
+      // Fetch failed — static HTML values remain. Still run arch detection.
+      var a = document.getElementById("dl-mac-arm");
+      var i = document.getElementById("dl-mac-intel");
+      if (osGuess() === "win") setCta(buildUrls("0.4.8").win);
+      detect({
+        arm:   a ? a.href : "",
+        intel: i ? i.href : "",
+        win:   "",
+      });
+    });
+}());
+
+// ── Language-cycling CTA headline. Static "your language" unless the user
+//    allows motion; never touches the hero (LCP text stays readable). ──
+(function () {
+  var el = document.getElementById("lang-cycle");
+  if (!el) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var langs = ["Svenska", "Español", "Deutsch", "Français", "日本語", "Português",
+               "Italiano", "Nederlands", "한국어", "Polski", "Türkçe", "your language"];
+  var idx = 0;
+  setInterval(function () {
+    idx = (idx + 1) % langs.length;
+    el.style.opacity = "0";
+    setTimeout(function () { el.textContent = langs[idx]; el.style.opacity = "1"; }, 200);
+  }, 2200);
+}());
+</script>
+</body>
+</html>

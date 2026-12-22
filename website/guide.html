@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Guide — Libyx</title>
+  <meta name="description" content="How to translate EPUB books with Libyx — API keys, models, batch mode, Polish, and more.">
+  <link rel="stylesheet" href="style.css?v=20260816">
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/libyx-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="inner">
+    <a href="/" class="wordmark">Libyx</a>
+    <nav aria-label="Site">
+      <ul class="site-nav">
+        <li><a href="guide.html">Guide</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="mailto:blackislandcrew+libyx@gmail.com">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="content-page">
+  <div class="breadcrumb">
+    <a href="/">&larr; Back to libyx.app</a>
+  </div>
+  <article>
+    <h1>User Guide</h1>
+    <p class="effective-date">Translate entire books with AI, right on your own computer.</p>
+
+    <hr>
+
+    <h2 id="what-is-libyx">What is Libyx?</h2>
+    <p>Libyx is a desktop application for macOS and Windows that translates books using AI — EPUBs, and PDFs it rebuilds into EPUBs first. You download the app, connect an API key from an AI provider of your choice, and can then translate whole books directly on your computer.</p>
+    <p><strong>Core principles:</strong></p>
+    <ul>
+      <li>No Libyx server, no subscription. You pay the provider (Anthropic, Google, OpenAI, and others) directly — Libyx takes no cut.</li>
+      <li>Your book never leaves your computer except to the AI provider you chose yourself.</li>
+      <li>No Libyx accounts, no data collection.</li>
+      <li>A typical novel costs from under $1 to about $3 depending on the model — and Batch mode halves what you pay.</li>
+    </ul>
+
+    <hr>
+
+    <h2 id="installation">Installation</h2>
+    <p>Libyx is available for both macOS and Windows. Download the right version from <a href="https://libyx.app">libyx.app</a> — the site has separate downloads for each platform.</p>
+
+    <h3>macOS</h3>
+    <p>Libyx runs on both Apple Silicon (M-series) and Intel-based Macs. These are two separate downloads — pick the one that matches your computer. Not sure which you have? Click the Apple menu &rarr; <strong>About This Mac</strong>; if it says "Apple M1/M2/M3…" it's Apple Silicon, if it says "Intel" it's Intel.</p>
+    <ol>
+      <li>Download the DMG file for your architecture from <a href="https://libyx.app">libyx.app</a>.</li>
+      <li>Open the DMG and drag Libyx into your Applications folder.</li>
+      <li>Launch the app.</li>
+    </ol>
+
+    <h3>Windows</h3>
+    <ol>
+      <li>Download the Windows installer (<code>Libyx_…_x64-setup.exe</code>) from <a href="https://libyx.app">libyx.app</a>.</li>
+      <li>Run the installer and follow the steps.</li>
+      <li>Launch Libyx from the Start menu.</li>
+    </ol>
+    <p><strong>About the SmartScreen warning:</strong> When you first run the installer, Windows will show a SmartScreen warning ("Windows protected your PC"). To proceed, click <strong>More info</strong> and then <strong>Run anyway</strong>.</p>
+    <p>This warning appears because the app is not signed with an Authenticode certificate, and it will keep appearing — the app is not going to be signed. Authenticode signing is a recurring annual cost, and Libyx is developed and maintained by a single person, so this expense isn't justified for the project. The warning is expected and does not indicate anything wrong with the download. If you'd rather be certain, you can verify the installer against the signature published on libyx.app.</p>
+
+    <hr>
+
+    <h2 id="step-1-add-an-api-key">Step 1 — Add an API key</h2>
+    <p>Libyx needs an API key from at least one AI provider in order to translate. The key is what gives the app access to the provider's models, and the provider is who you pay — not Libyx.</p>
+    <p>Open <strong>Settings</strong> (the gear icon in the top right) and add your key. There are six providers to choose from, plus any OpenAI-compatible endpoint of your own.</p>
+
+    <h3>Google — easiest to start with</h3>
+    <ul>
+      <li><strong>Free to start. No credit card required.</strong></li>
+      <li>Google offers a free tier for its Gemini models with daily usage limits.</li>
+      <li><strong>Please note:</strong> daily limits apply, and not every Gemini model is included. Libyx checks what your key's plan allows when you add it and greys out what the free tier can't do — so you see what works before you spend anything.</li>
+    </ul>
+    <p><strong>How to get a key:</strong></p>
+    <ol>
+      <li>Go to <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a></li>
+      <li>Sign in with a Google account (Gmail works)</li>
+      <li>Click <strong>Get API key &rarr; Create API key</strong></li>
+      <li>Copy the key (starts with <code>AIza…</code>) and paste it into Libyx Settings</li>
+    </ol>
+    <p><strong>Note:</strong> Batch mode (50% discount) is not included in the free tier — for that you need to add at least $10 in credits. On the free tier, Google may use your translations to improve its products. The paid tier protects your data.</p>
+
+    <h3>Anthropic — makes Claude · Libyx’s default</h3>
+    <ul>
+      <li>New accounts get a small starting credit; most people will need to top up for longer books.</li>
+    </ul>
+    <p><strong>How to get a key:</strong></p>
+    <ol>
+      <li>Go to <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a></li>
+      <li>Create an account and verify your phone number via SMS</li>
+      <li>Go to <strong>Settings &rarr; API Keys &rarr; Create Key</strong></li>
+      <li>Copy the key (starts with <code>sk-ant-…</code>) and paste it into Libyx Settings</li>
+    </ol>
+    <p>A typical novel on a mid-tier Claude model in Batch mode costs $1–2.</p>
+
+    <h3>OpenAI — GPT-5 family · card required</h3>
+    <ul>
+      <li>Credit card required, minimum $5 prepaid.</li>
+    </ul>
+    <p><strong>How to get a key:</strong></p>
+    <ol>
+      <li>Go to <a href="https://platform.openai.com" target="_blank" rel="noopener">platform.openai.com</a></li>
+      <li>Go to <strong>Settings &rarr; Billing</strong> and add a payment method</li>
+      <li>Go to <strong>API Keys &rarr; Create new secret key</strong></li>
+      <li>Copy the key (starts with <code>sk-…</code>) and paste it into Libyx Settings</li>
+    </ol>
+
+    <h3>Mistral — EU-hosted, low prices</h3>
+    <ul>
+      <li>Credit card required.</li>
+      <li>EU-hosted (your book data stays in the EU); Mistral Large 3 has a 256K context and among the lowest per-token prices. Whether it suits your target language is worth checking with a Preview chapter.</li>
+    </ul>
+    <p><strong>How to get a key:</strong></p>
+    <ol>
+      <li>Go to <a href="https://console.mistral.ai" target="_blank" rel="noopener">console.mistral.ai</a></li>
+      <li>Add a payment method</li>
+      <li>Go to <strong>API Keys &rarr; Create new key</strong></li>
+      <li>Copy the key and paste it into Libyx Settings</li>
+    </ol>
+
+    <h3>DeepSeek — low prices, China-hosted</h3>
+    <ul>
+      <li>Credit card required; you top up a small balance up front.</li>
+      <li>Two models, both marked beta in the app: <strong>V4 Flash</strong>, its cheap workhorse, and <strong>V4 Pro</strong>, a frontier-class model for a fraction of what frontier models normally cost. Both have a 1M-token context.</li>
+      <li><strong>Please note:</strong> DeepSeek runs on servers in China, and the text you translate is sent there. If that matters for your book, pick another provider.</li>
+      <li><strong>No batch mode.</strong> DeepSeek doesn't run a batch queue, so these models are realtime only — there is no 50% batch discount to be had. That is worth weighing before calling it the cheap option: a provider that does offer batch can end up cheaper per book at a higher list price. The Polish pass does work.</li>
+      <li>DeepSeek bills by time of day: a run costs half as much outside its two daily peak windows. The app shows those hours converted to your own time zone.</li>
+      <li>Translation runs with reasoning set to High by default. Under <strong>Advanced options</strong> you can lower it — reasoning is billed as output you never see — and let DeepSeek translate up to 8 chapters at once, which is much faster.</li>
+    </ul>
+    <p><strong>How to get a key:</strong></p>
+    <ol>
+      <li>Go to <a href="https://platform.deepseek.com" target="_blank" rel="noopener">platform.deepseek.com</a></li>
+      <li>Create an account and top up a small balance</li>
+      <li>Go to <strong>API keys &rarr; Create new API key</strong></li>
+      <li>Copy the key and paste it into Libyx Settings</li>
+    </ol>
+
+    <h3>OpenRouter — one key, many models</h3>
+    <ul>
+      <li>Acts as an intermediary layer: you buy credits and can use models from Anthropic, OpenAI, Google, DeepSeek, Meta, and others with a single key.</li>
+      <li>$1 in free credits on sign-up.</li>
+      <li><strong>Note:</strong> Batch mode and the Polish pass are not supported via OpenRouter.</li>
+      <li><strong>Note:</strong> Libyx can't estimate costs for OpenRouter models — the app shows “Cost varies by model” instead of a figure. The translation still costs money: it is deducted from your OpenRouter credits, so track your usage on openrouter.ai.</li>
+    </ul>
+    <p><strong>How to get a key:</strong></p>
+    <ol>
+      <li>Go to <a href="https://openrouter.ai" target="_blank" rel="noopener">openrouter.ai</a></li>
+      <li>Sign up and create a key under <strong>Settings &rarr; Keys</strong></li>
+      <li>Copy the key (starts with <code>sk-or-…</code>) and paste it into Libyx Settings</li>
+    </ol>
+
+    <h3>How your keys are stored</h3>
+    <p>Your keys are saved in the file <code>api_keys.json</code> in the Libyx data folder (see <a href="#where-are-files-stored">Where are files stored?</a> below), with read access restricted to your user account. They are never sent to any Libyx server — only directly to the provider they belong to.</p>
+
+    <hr>
+
+    <h2 id="step-2-translate-a-book">Step 2 — Translate a book</h2>
+    <p>The Translate view walks you through five steps.</p>
+
+    <h3>1. Book</h3>
+    <p>Drag an EPUB file onto the app window, or click the drop zone to browse for a file. Once the book is loaded, Libyx shows an estimated time and cost for the translation. A PDF can be dropped here too — it is converted into an EPUB first, and <a href="#translating-a-pdf">Translating a PDF</a> below describes what that involves.</p>
+
+    <h3>2. Languages</h3>
+    <p>Choose the source and target languages. The default is English &rarr; Swedish. Click <strong>Change</strong> to open the language pickers and <strong>&larr; Done</strong> to close them. Over 40 languages are supported.</p>
+
+    <h3>3. Glossary — optional</h3>
+    <p>A glossary is a list of the book's names and special terms, each with a chosen translation. Libyx can build one before translating: it reads a sample of the book for names, scans the whole text for recurring terms, and sends the list with every chapter — so the same invented word is more likely to come out the same way in chapter 2 and in chapter 30.</p>
+    <ul>
+      <li>It is not free, and it is not recommended for most books — an ordinary novel rarely repays it. Switch it on for science fiction, fantasy, or anything built on invented words. The app explains the trade-off, and the cost, right where you turn it on.</li>
+      <li>Libyx pauses so you can review and edit the list before the translation starts — or you can skip the automatic build and write the list yourself.</li>
+    </ul>
+    <p><strong>Voice &amp; style analysis</strong> — a separate switch, and it runs with or without the glossary:</p>
+    <ul>
+      <li>A model reads representative chapters and writes a short profile of how the book is told — tone, pacing, rhythm — which the translation then follows.</li>
+      <li>Worth it for novels and strongly-voiced writing; rarely needed for plain non-fiction.</li>
+      <li>The cost is small and does not grow with the book's length — it reads a fixed-size sample.</li>
+    </ul>
+
+    <h3>4. Translation model</h3>
+    <p>Choose which AI model will translate the book. Models are grouped by provider (Anthropic, OpenAI, Google, Mistral, DeepSeek, OpenRouter).</p>
+    <p><strong>Sensible starting points</strong> — translation quality varies a lot by target language, and no single model wins everywhere. The one reliable test is your own: run a <strong>Preview chapter</strong> and judge the result before committing to a long run.</p>
+    <ul>
+      <li><strong>Literary fiction</strong> — try a Claude model first; the family is often favoured for literary tone and dialogue.</li>
+      <li><strong>Broad language coverage</strong>, including lower-resource languages — Gemini's frontier models are a common pick.</li>
+      <li><strong>Keeping your book data in the EU</strong> — Mistral is EU-hosted.</li>
+      <li><strong>On a budget</strong> — Mistral Small carries the lowest list price and takes the 50% batch discount on top. DeepSeek's V4 Flash is the next cheapest, and cheaper still outside its peak hours, but it is realtime only and processes your text in China.</li>
+    </ul>
+    <p>The app's model cards carry current star ratings, prices, and a cost estimate for your actual book, grouped by provider or by quality tier. That list is kept up to date with each release — trust it over anything written here.</p>
+
+    <h3>5. Speed — Batch or Realtime</h3>
+    <p><strong>Batch (recommended, &minus;50% in price):</strong></p>
+    <ul>
+      <li>Sends the book to the provider's queue and costs half as much as Realtime.</li>
+      <li>The provider guarantees delivery within 24 hours, but in practice the job is often finished considerably faster.</li>
+      <li>Once you see <strong>"Batch submitted…"</strong> in the status bar, the job is in the provider's hands and Libyx will collect the result and assemble the EPUB the next time you open it.</li>
+      <li><strong>Important:</strong> Wait until you see "Batch submitted…" before closing the app. If Glossary or Voice analysis is enabled, a local preparation pass runs first (anywhere from 30 seconds to a few minutes) before the job is sent off. If you shut down during that step, the job is cancelled.</li>
+      <li><strong>A note on closing the app:</strong> In principle you can close Libyx, and even shut down your computer, after "Batch submitted…" appears, and Libyx will retrieve the finished book when you reopen it. However, this close-and-resume flow has not been thoroughly tested. If it's important to you that the book comes through reliably, the safest approach is to leave Libyx running until the job completes.</li>
+      <li>Not every provider offers batch — Libyx greys out the option where it isn't available.</li>
+    </ul>
+    <p><strong>Realtime:</strong></p>
+    <ul>
+      <li>Results appear while the job runs.</li>
+      <li>You can cancel at any time.</li>
+      <li>Full price.</li>
+    </ul>
+
+    <h3>Polish — after translating</h3>
+    <p>Polish is a separate, optional second pass that re-reads a finished translation and rewrites it to sound more natural in the target language — fixing stiffness, improving rhythm, and matching the author's voice. It roughly doubles the cost and time, and it's worth it for novels and literary texts; rarely necessary for simple non-fiction.</p>
+    <p>You run it from your <strong>Library</strong> once a translation is done — see <a href="#the-polish-tab">Polishing a finished book</a> below.</p>
+
+    <h3>Preview a chapter</h3>
+    <p>Before starting a full translation, you can click <strong>Preview chapter</strong> to:</p>
+    <ul>
+      <li>Translate one representative chapter and see the result side by side with the original.</li>
+      <li>Get a cost estimate for the whole book based on that chapter.</li>
+      <li>Try a different model without paying for the entire book.</li>
+    </ul>
+    <p>In preview mode you can choose the model and enable glossary, voice analysis, and polish independently of the main settings.</p>
+
+    <h3>Start the translation</h3>
+    <p>Click <strong>Start translation &rarr;</strong>. During translation you'll see:</p>
+    <ul>
+      <li>A chapter grid showing the status of each chapter (pending / in progress / done / failed / skipped).</li>
+      <li>A progress bar with the current phase and chapter count.</li>
+      <li>The book cover, if the EPUB contains one.</li>
+      <li>An estimated cost that updates in real time.</li>
+    </ul>
+    <p>You can cancel with <strong>Cancel</strong> at any time during a Realtime job.</p>
+
+    <h3>The result</h3>
+    <p>When the translation is complete, Libyx shows the path to the finished EPUB file, the total cost, and a <strong>Show in Finder</strong> (macOS) / <strong>Show in Explorer</strong> (Windows) button that takes you straight to the file. The file is saved automatically in the Libyx data folder.</p>
+
+    <hr>
+
+    <h2 id="the-polish-tab">Polishing a finished book — post-processing</h2>
+    <p>If you already have a translated book, you can polish it separately from your <strong>Library</strong>. There is no separate Polish tab — polish is started from the book itself.</p>
+    <ol>
+      <li>Open the <strong>Library</strong> tab, find the finished book, and click <strong>Polish this book</strong>.</li>
+      <li>Choose intensity: <strong>Light</strong> (minor adjustments), <strong>Standard</strong> (balanced), or <strong>Strong</strong> (deeper rewrite).</li>
+      <li>Choose the polish model and provider.</li>
+      <li><strong>Add translation notes (optional):</strong> after polishing, an AI reviewer re-reads the result, adds an “About this translation” page to the book, and shows a quality report comparing the translation before and after. Still experimental — the reviewer's judgments can be uneven.</li>
+      <li>Choose Speed (Batch or Realtime) and Temperature.</li>
+      <li>Click <strong>Start polish &rarr;</strong>.</li>
+    </ol>
+    <p><strong>Temperature</strong> controls how freely the model rephrases sentences:</p>
+    <ul>
+      <li><strong>0.0–0.5</strong> — conservative; stays close to the original translation.</li>
+      <li><strong>1.0</strong> — balanced; natural flow, faithful to the content.</li>
+      <li><strong>1.5–2.0</strong> — creative; more rephrasing, but a higher risk of drift.</li>
+    </ul>
+
+    <hr>
+
+    <h2 id="translating-a-pdf">Translating a PDF</h2>
+    <p>A PDF is dropped on the app the same way an EPUB is. It cannot be translated as it stands — a PDF is a description of printed pages, not a book — so Libyx reads the text out of it and rebuilds it as an EPUB first. That reading happens entirely on your computer.</p>
+    <p><strong>Libyx asks what kind of PDF it is</strong>, because the answer changes how the pages are read:</p>
+    <ul>
+      <li><strong>A book</strong> — one continuous text. Libyx finds the chapters afterwards.</li>
+      <li><strong>A magazine or newspaper</strong> — each article becomes a chapter. Adverts, contents lists and chart labels are left out.</li>
+      <li><strong>A single article or paper</strong> — one piece with an abstract, sections and notes. Its top-level sections become chapters; numbered subsections stay inside them.</li>
+    </ul>
+    <p>Pictures come across with the text, though not all of them: one that fills a whole page, or that the typesetter cut into tiles, is left behind. The page layout does not come across at all — the result is a reflowable book, which is what makes it readable on a phone or an e-reader.</p>
+    <p><strong>The one step that costs money</strong> is optional and is offered before the import runs: <strong>Mend words broken across line ends</strong>. Print breaks words at the right-hand margin, and only some of those hyphens belong to the word. A small model decides which are which — the default is Gemini 3.1 Flash Lite, right about 97% of the time and the cheapest of the options. Switch it off and the hyphens are left as the page had them.</p>
+    <p><strong>A pure scan cannot be translated.</strong> If the pages are photographs of text with no text layer underneath, there is nothing to read and Libyx says so rather than guessing. Text recognition is not part of Libyx today.</p>
+    <p><strong>Proof &amp; Fix</strong> — after the import, the button next to the verdict opens the imported book so you can read it and correct it <em>before</em> paying to translate it. It has three modes: <strong>Proofread</strong> (the book's own text, nothing beside it), <strong>Structure</strong> (its chapters, and what can be done to them — rename, split, join), and <strong>Review findings</strong> (what the import did, and the paragraphs worth a second look). The view also keeps a receipt of the import: how many running heads were taken out, how many broken words were rejoined, how many page numbers were dropped. Everything you change is written straight into the book.</p>
+
+    <hr>
+
+    <h2 id="collect">Collect — turning articles into a book</h2>
+    <p>The <strong>Collect</strong> tab builds a book out of things that were never one. Articles gather in a pile, wait as long as you like, and are bound into a single EPUB when the pile is worth reading — which you then translate like any other book.</p>
+    <p>There are three ways in:</p>
+    <ul>
+      <li><strong>Paste a link</strong> into the field at the top and press <strong>Add</strong>. Libyx fetches the page from your machine, strips the navigation and the advertising, and files the article into the pile.</li>
+      <li><strong>Paste text…</strong> opens a dialog for pasting an article you already have on the clipboard. The dialog also takes an address of its own, and shows you what came back before anything is added. This is where the <strong>Fetch pictures</strong> switch lives.</li>
+      <li><strong>Add EPUBs…</strong>, or drop EPUB files anywhere on the view.</li>
+    </ul>
+    <p>Rows can be reordered by dragging, renamed, opened in the reading view and corrected, or removed. The panel beside the pile shows the book as it stands — its chapters, its word count, and an estimate of what translating it would cost. Click the title on the cover to name the book, and drop a picture on the cover to make it the cover.</p>
+    <p><strong>Bind into a book</strong> turns the pile into one EPUB in your Library. The pile is not emptied by binding: an article stays where it is, marked as having been in a book, and can go into another one later.</p>
+    <p>What leaves your machine when an article is fetched is described in the <a href="privacy.html">privacy policy</a> — briefly: one request to the address you gave, no cookies, no account, and no record of it anywhere but your own computer.</p>
+
+    <hr>
+
+    <h2 id="advanced-settings">Advanced settings</h2>
+    <p>Accessed via the <strong>Advanced</strong> button next to the Start button.</p>
+    <table>
+      <thead>
+        <tr><th>Setting</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Temperature (translation)</strong></td><td>Variation in word choice. Low values keep terminology consistent.</td></tr>
+        <tr><td><strong>Bilingual output</strong></td><td>Each paragraph is shown with both the original and the translation. Good for language learning.</td></tr>
+        <tr><td><strong>Colophon</strong></td><td>Add a page with information about the model, time, and cost.</td></tr>
+        <tr><td><strong>Polish — custom instructions</strong></td><td>Extra instructions for the polish pass, e.g. "formal register" or "preserve archaic vocabulary". Max 2000 characters.</td></tr>
+      </tbody>
+    </table>
+
+    <hr>
+
+    <h2 id="models-and-pricing">Models and pricing</h2>
+    <p>Model prices change too often for a page like this to stay honest, so they live in the app instead: the <strong>$ Prices</strong> button above the model list shows every model's current price, and each model card shows an estimated cost for your actual book before anything starts. All prices and estimates are in USD.</p>
+    <p>Two things hold generally: output costs more than input (a translated chapter produces several times more text out than in), and <strong>Batch halves what you pay</strong> on every model that supports it. A typical novel runs from under $1 to about $3 depending on the model.</p>
+
+    <hr>
+
+    <h2 id="where-are-files-stored">Where are files stored?</h2>
+    <p>Libyx stores all of its files in a data folder on your computer:</p>
+    <ul>
+      <li><strong>macOS:</strong> <code>~/Library/Application Support/Libyx/</code></li>
+      <li><strong>Windows:</strong> <code>%LOCALAPPDATA%\Libyx\</code> — typically <code>C:\Users\&lt;your name&gt;\AppData\Local\Libyx\</code></li>
+    </ul>
+    <p>The folder contains:</p>
+    <table>
+      <thead>
+        <tr><th>File / directory</th><th>Contents</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>api_keys.json</code></td><td>API keys (access restricted to your user account)</td></tr>
+        <tr><td><code>state.db</code></td><td>Job history (SQLite)</td></tr>
+        <tr><td>Input EPUBs</td><td>Uploaded source files</td></tr>
+        <tr><td>Output EPUBs</td><td>Finished translations</td></tr>
+        <tr><td>Glossary files</td><td>Auto-generated per book</td></tr>
+        <tr><td><code>sidecar.log</code></td><td>Rotating log file (max 2 MB, no sensitive information)</td></tr>
+      </tbody>
+    </table>
+
+    <hr>
+
+    <h2 id="privacy-and-data-protection">Privacy and data protection</h2>
+    <ul>
+      <li><strong>No Libyx server.</strong> There is no Libyx backend. The app never communicates with the Libyx project.</li>
+      <li><strong>Your book text is sent directly</strong> from your computer to the AI provider you chose. The Libyx project never sees your text, your translations, or your API calls.</li>
+      <li><strong>No API keys are passed</strong> to anyone other than the provider they belong to.</li>
+      <li><strong>No telemetry.</strong> No crash reports and no usage statistics are sent.</li>
+      <li>The bug report in Settings automatically redacts file paths and book titles, and is not sent anywhere automatically — you copy and share it manually.</li>
+      <li>Read each provider's own privacy policy to understand what they do with your text once they receive it.</li>
+    </ul>
+
+    <hr>
+
+    <h2 id="troubleshooting">Troubleshooting</h2>
+
+    <h3>SmartScreen warning on launch (Windows)</h3>
+    <p>Click <strong>More info &rarr; Run anyway</strong>. The warning appears because the app is not signed with an Authenticode certificate, and it is expected — see the <a href="#installation">Installation</a> section above for why the app is not signed.</p>
+
+    <h3>"No API key set" — the Start button is greyed out</h3>
+    <p>Open Settings (the gear icon) and add a key for the provider you've chosen.</p>
+
+    <h3>The batch job is taking a long time</h3>
+    <p>Batch jobs are handled by the provider's queue. The provider guarantees delivery within 24 hours, but the job is often finished considerably sooner. In principle you can close the app and come back later — but that flow isn't fully verified yet, so if reliability matters, leave Libyx open until the EPUB is assembled (see the note under Speed above).</p>
+
+    <h3>Cancelling a running batch job</h3>
+    <p>Click <strong>Cancel</strong> in the progress view. Note that you pay for the work the provider has already done — cancelling stops further charges but does not refund the portion already completed.</p>
+
+    <h3>Creating a bug report</h3>
+    <p>Settings &rarr; <strong>Generate report</strong> creates a diagnostic report with logs, version, and settings (without API keys or personal file paths). Send it to <a href="mailto:blackislandcrew+libyx@gmail.com">blackislandcrew+libyx@gmail.com</a>.</p>
+
+    <hr>
+
+    <h2 id="contact-and-support">Contact and support</h2>
+    <p><strong>Email:</strong> <a href="mailto:blackislandcrew+libyx@gmail.com">blackislandcrew+libyx@gmail.com</a></p>
+    <p><strong>Support the project:</strong> <a href="https://ko-fi.com/blackislandcrew" target="_blank" rel="noopener">ko-fi.com/blackislandcrew</a></p>
+
+  </article>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>&copy; 2026 Libyx</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="guide.html">Guide</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:blackislandcrew+libyx@gmail.com">blackislandcrew+libyx@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

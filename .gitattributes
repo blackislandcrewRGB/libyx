@@ -1,0 +1,46 @@
+# Normalize line endings across macOS and Windows.
+# Without this, core.autocrlf differences make files look modified
+# purely from line-ending churn (seen on Cargo.toml / current.md). See D-103.
+
+# Default: treat every file as text, store LF in the repo, and check
+# out with the platform-native line ending.
+* text=auto
+
+# --- Files that MUST keep LF on every platform ---
+# Shell scripts break under CRLF: the shebang becomes "#!/usr/bin/env bash\r"
+# and the interpreter is reported as not found.
+*.sh   text eol=lf
+
+# --- Windows-native scripts: keep CRLF ---
+# PowerShell / batch scripts. CRLF is the Windows convention and matches
+# what these files already use.
+#
+# NOTE on scripts/build_app.ps1: that file is UTF-8 *with* a BOM and MUST
+# stay that way -- PowerShell 5.1 mis-decodes a BOM-less script as
+# Windows-1252 (see D-103). Git's text/eol attributes only convert CR/LF
+# byte sequences; they never inspect or strip a UTF-8 BOM, so the rule
+# below is safe for the BOM. Do NOT add `working-tree-encoding` for *.ps1
+# -- that attribute re-encodes file content and would corrupt the BOM.
+*.ps1  text eol=crlf
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+
+# --- Binary files: never apply line-ending normalization ---
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.icns  binary
+*.pdf   binary
+*.epub  binary
+*.zip   binary
+*.gz    binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.dmg   binary
+*.exe   binary
+*.dll   binary

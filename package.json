@@ -1,0 +1,32 @@
+{
+  "name": "libyx-desktop",
+  "private": true,
+  "version": "0.4.8",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:harness": "vite",
+    "build": "tsc && vite build && node scripts/check-prod-safety.mjs",
+    "check:prod-safety": "vite build && node scripts/check-prod-safety.mjs",
+    "preview": "vite preview",
+    "verify": "node scripts/verify.mjs",
+    "i18n": "node scripts/i18n-translate.mjs",
+    "i18n:verify": "node scripts/i18n-verify.mjs",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-dialog": "^2.7.1",
+    "@tauri-apps/plugin-opener": "^2",
+    "@tauri-apps/plugin-process": "^2",
+    "@tauri-apps/plugin-updater": "^2",
+    "i18next": "^26.3.4"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.11.1",
+    "node-html-parser": "^9.0.0",
+    "typescript": "~5.6.2",
+    "vite": "^6.0.3"
+  }
+}

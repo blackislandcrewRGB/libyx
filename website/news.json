@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "2026-09-11-gemini-38-flash-translation-errors",
+      "published_at": "2026-09-11T10:00:00Z",
+      "expires_at": "2026-10-11T00:00:00Z",
+      "severity": "issue",
+      "providers": [
+        "gemini"
+      ],
+      "title": {
+        "en": "Gemini 3.8 Flash is translating poorly"
+      },
+      "body": {
+        "en": "Gemini 3.8 Flash does not seem to work well for translation right now, and it returns a lot of errors.\n\nIn batch mode it is very slow, and most requests come back from Google as \"503 Unavailable\". Many of the answers that do arrive are not a translation at all, but a message from the model saying it cannot provide one.\n\nUntil it improves, choose a different Gemini model or a different provider."
+      }
+    },
+    {
+      "id": "2026-09-02-openai-reasoning-realtime-timeout",
+      "published_at": "2026-09-02T11:00:00Z",
+      "expires_at": "2026-10-15T00:00:00Z",
+      "severity": "issue",
+      "providers": [
+        "openai"
+      ],
+      "max_app_version": "0.3.9",
+      "title": {
+        "en": "Turn reasoning off on OpenAI for now"
+      },
+      "body": {
+        "en": "On GPT-5.6 with reasoning set to High, the model often thinks for longer than Libyx waits before hanging up, and the run retries instead of finishing. A measured case did one chapter in 26 minutes.\n\nThe calls are still charged even when the answer never arrives, and Libyx cannot see that spending, so the figure on screen reads far lower than the real one.\n\nUntil the next update: set reasoning to Off or Low on OpenAI, or use a different provider. Batch mode is unaffected. The fix is a longer wait, and it is already in the next version."
+      }
+    }
+  ]
+}

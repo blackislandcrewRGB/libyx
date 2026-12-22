@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "module": "ESNext",
+    // ES2022.Intl is types-only: it declares Intl.Segmenter (used by
+    // compareWordTokens to segment Chinese/Japanese/Thai, which have no spaces).
+    // Target stays ES2020 — this adds no syntax, only the declaration.
+    "lib": ["ES2020", "ES2022.Intl", "DOM", "DOM.Iterable"],
+    "skipLibCheck": true,
+
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  // `dev` is in here so `tsc` type-checks the browser harness fixtures against
+  // the real interfaces they claim to model. That check IS the fixtures' value:
+  // without it a fixture can drift from the command it stands in for and
+  // nothing fells. `noEmit` is on, so this costs a check and produces nothing.
+  "include": ["src", "dev"]
+}

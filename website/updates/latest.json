@@ -1,0 +1,19 @@
+{
+  "version": "0.4.8",
+  "notes": "Libyx 0.4.8\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nFIX: GLOSSARY ON CLAUDE SONNET 5.5\n\nThe automatic glossary did not work with Claude Sonnet 5.5: every\nrequest was refused, so the glossary step failed. It works again.\nIf you have used Sonnet 5.5 for the glossary, please update.\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nNEW MODELS\n\nFive models are new in the picker, for translation and for polish:\n\n\u2022 Claude Opus 5.6: a fifth cheaper than Opus 5. Anthropic requires\n  that it keeps what you send to this model for 30 days.\n\u2022 Claude Sonnet 5.6: the same price as Sonnet 5.5.\n\u2022 GPT-6.1 Terra: half the price of GPT-6.2 Sol.\n\u2022 Gemini Helium: Google's newest mid-size model.\n\u2022 Gemini 4 Carbon: replaces Gemini 4 Argon, which Google has closed\n  to new users. If you had chosen Argon, Libyx switches you to\n  Carbon. The price is the same.\n\nThe two Claude 5.6 models cannot switch thinking off entirely. With\nthinking set to Off, they run at their lowest level.\n\nWe have not compared the translation quality of the new models, so\ntry a sample chapter before you translate a whole book.\n\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nPRICES\n\nCost estimates now use the current prices for GPT-5.6 Sol, which has\ngone up to $5 / $30 per million tokens, and for cached text on\nClaude Sonnet 5.5, which is cheaper than Libyx assumed.",
+  "pub_date": "2026-12-22T08:44:28Z",
+  "platforms": {
+    "darwin-aarch64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTdTMza3MwVGVLdmRnZkladnhXVzFWQklEa1RBeXdVY3RzSWd6K2dGczhEdVhxcmVoaDd3TDJqdVMvOVdwandLaFVrTzhUVHBnaWwvK2N0a2tlNkhOVlQ5U2lxSFhBZHdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTI4ODU3CWZpbGU6TGlieXhfMC40LjhfYWFyY2g2NC5hcHAudGFyLmd6CnRPN3ZXclkrSnBSKzQ5UU91VDJURzZTMXRJYzNEdzQzdFVlWlNkd3hZMGRpNzcxU2hsRTJrWDZrbGZndUdFVXRnV3pxVEVWd1YvRDNrWVVZcmQyZURBPT0K",
+      "url": "https://downloads.libyx.app/Libyx_0.4.8_aarch64.app.tar.gz"
+    },
+    "darwin-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTdTMza3MwVGVLdlNGa0VkTTB3aUxOYXRaT1lQeVpYZXhTVFhkblU5UFlKeVZlTGxOZXBiYXAzdlc5akljWXhPRzhMZ1ZLMFJDd1VBa1lVOCt6Y2RYeXJHV0ZyajVEVHdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTI5MDM0CWZpbGU6TGlieXhfMC40LjhfeDY0LmFwcC50YXIuZ3oKdm0xOWtKZEJHTWgvdU84eXl4RjlOVWZ2cEZRaEtvaHQrbHhXRFk5SFdRakMwVXMxOC9lMEJnMFowQ3kyOURsd3pRS05COXlyNmg2Q3VzVmxJVmZaQ2c9PQo=",
+      "url": "https://downloads.libyx.app/Libyx_0.4.8_x64.app.tar.gz"
+    },
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTdTMza3MwVGVLdlE1WU81ekxlb1cwTE8zUFZXRndYN3dkOHk2bUZCcklVaU5kWEtEUDFlbERlV2U3bHhjNG4vQTg4WFpSdnJOQlFZZHVzQS9ScTk5VG9BeDhRVm1qbmdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTI4OTkxCWZpbGU6TGlieXhfMC40LjhfeDY0LXNldHVwLmV4ZQpIaUdJVDkzTUNxWVM3N2s2MTFybmorb0ZDRkQ3UGpCc3VuL3g0dUNWT3AwNTJQZmkzOU1HcWxjbFJsT0Q0cDFGRFBTcTd4Vlo3b29lSkVucXUyTjdBZz09Cg==",
+      "url": "https://downloads.libyx.app/Libyx_0.4.8_x64-setup.exe"
+    }
+  }
+}

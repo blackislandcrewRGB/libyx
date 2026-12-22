@@ -1,0 +1,114 @@
+[project]
+name = "libyx-desktop"
+version = "0.0.0"
+description = "Native desktop app for the Libyx EPUB translation pipeline (macOS first, Windows later)."
+requires-python = ">=3.11"
+license = { text = "AGPL-3.0-or-later" }
+
+# Dependencies are mirrored from epub-translator-llm@57a748a's requirements.txt
+# minus the FastAPI / Jinja / web surface (fastapi, uvicorn, jinja2,
+# python-multipart, sse-starlette). httpx and pydantic are pulled up to direct
+# deps because translator.py and glossary.py use them directly.
+dependencies = [
+    "lxml>=6.1.0,<7",
+    # 1.91.3 is the LAST pure-Python (py3-none-any) release: 1.92.0 switched the
+    # build backend to maturin and ships manylinux-only wheels, so it would compile
+    # a Rust crate on every pip install on macOS/Windows — for an OCR bridge we
+    # never call. 1.83.14 was the LAST release carrying an upstream packaging bug
+    # that hard-pinned ten transitive deps with `==` (aiohttp, httpx, openai,
+    # pydantic, …), fixed upstream in 1.84.0 (PR #27241). See
+    # docs/LITELLM_192_UPGRADE_INVESTIGATION.md + docs/LITELLM_STRATEGY_INVESTIGATION.md.
+    "litellm==1.91.3",
+    "python-dotenv==1.2.2",
+    "mistralai==1.5.0",
+    "anthropic>=0.40.0",
+    "google-genai>=2.2.0,<3",
+    # Direct dependency: batch_providers.py imports `openai` for the OpenAI batch
+    # path. It used to resolve only because litellm==1.83.14 hard-pinned
+    # openai==2.24.0 and dragged it in; 1.91.3 uses a range, so without this line
+    # nothing would pin the SDK version we actually test against.
+    "openai>=2.24,<3",
+    "httpx",
+    "pydantic>=2",
+    "platformdirs>=4.0",
+
+    "aiosqlite>=0.19",
+    # Binary target-vs-source language check on the custom-endpoint path
+    # (D-237). py3langid over lingua-py: measured identical on Libyx's
+    # actual task, 768 KB of pure Python (py3-none-any, so no cross-compile
+    # risk) against lingua's 293 MB monolithic compiled .so. Covers all 43
+    # target languages. numpy comes with it and is the real cost (~34 MB).
+    "py3langid>=0.3,<0.4",
+
+    # PDF text extraction for app/pdf_classify.py (PDF import, step 1). MIT, and
+    # chosen over pypdf on measurement rather than licence: on the 220-book
+    # corpus pypdf mis-decoded subsetted font encodings that pdfminer resolves,
+    # turning healthy Swedish books into mojibake and so into false refusals.
+    # Its own deps are charset-normalizer (pure Python) and cryptography, which
+    # the bundle already ships — 41% of real book PDFs are AES-encrypted, so
+    # that one is required, not optional. pdfminer also carries the per-character
+    # layout coordinates step 2 (paragraph reconstruction) will need.
+    "pdfminer.six>=20250101",
+
+    # Article extraction for app/article_fetch.py — pulling the readable part
+    # out of a fetched web page. Chosen by MEASUREMENT against the two
+    # alternatives (docs/ARTICLE_ANTHOLOGY_INVESTIGATION.md §2.2-2.3):
+    #
+    #   - A hand-rolled lxml scorer returned 3.8x the article on a real page,
+    #     locking onto <main> and swallowing the site's furniture with it. Not a
+    #     tuning problem; structural.
+    #   - trafilatura works but costs 44 MB across twelve packages, and 32 of
+    #     those megabytes are `babel`, dragged in by a date parser — to work out
+    #     a publication date that is already written in the page's Open Graph.
+    #
+    # readability-lxml's real delta is chardet + cssselect + lxml_html_clean,
+    # ~2-3 MB, and lxml is already a direct dependency. The metadata comes off
+    # the page itself with lxml alone, no package at all.
+    "readability-lxml>=0.8.1",
+    # NOT transitive, and not optional: lxml 6 stopped shipping `lxml.html.clean`
+    # as part of itself. readability imports it, so without this line the app
+    # builds and then fails on the first fetch (D-481 / anthology report §2.4).
+    "lxml_html_clean>=0.4",
+    # Markdown and text files into the Collect pile (app/text_intake.py, D-683).
+    # MIT, pure Python, CommonMark by construction. It was already in .venv, but
+    # only because `rich` drags it in for dev tools — undeclared, it would be
+    # missing from CI's fresh venv and the sidecar would fail on the first .md.
+    "markdown-it-py>=3,<5",
+
+    # Transitive, named only to set a security floor: nothing above asks for a
+    # recent version, so pip would keep whatever a venv already had. Checked
+    # against osv.dev 2026-12-22 (aiohttp 3.13.4 had 62 advisories, 3.14.5 none).
+    "aiohttp>=3.14.5,<4",
+    "idna>=3.22",
+    "pyasn1>=0.6.5",
+    # 48.x is the last series with a macOS wheel an Intel build can use; 49 and
+    # up are arm64-only there. The Intel app therefore stays on 48.0.1, which
+    # still carries three advisories fixed in 49/50: two in the X.509 verifier
+    # and one in PKCS#7 decryption, neither of which Libyx calls.
+    "cryptography>=48.0.1,<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+    "cryptography>=51.0.1; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio",
+]
+package = [
+    "pyinstaller>=6.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*", "cli*"]
+
+[tool.pytest.ini_options]
+# pythonpath="." gör repo-rot importerbar så `pytest tests/` fungerar
+# från repo-rot utan att kräva PYTHONPATH=. eller python3 -m pytest.
+# testpaths="tests" gör så att blottad `pytest` (inga args) hittar sviten.
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+    "smoke: real-LLM crash-smoke tests; opt-in via LIBYX_SMOKE_LLM=1",
+    "quality: structural quality checks; opt-in via LIBYX_QUALITY_CHECK=1",
+    "roundtrip: BLEU-1 round-trip sanity checks; opt-in via LIBYX_ROUNDTRIP=1",
+]
