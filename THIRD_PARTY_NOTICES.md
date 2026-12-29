@@ -4,6 +4,9 @@ Libyx itself is licensed under the GNU Affero General Public License, version 3
 or later (see `LICENSE`). It contains or depends on the work of others, listed
 here under their own licences.
 
+Every built app also carries the full licence texts of what is inside it, written by
+`scripts/collect_licenses.py` and shown under Settings, Open source.
+
 ## Included in this repository
 
 ### kepubify

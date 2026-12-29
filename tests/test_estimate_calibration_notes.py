@@ -98,10 +98,10 @@ def test_gpt5_thinking_multiplier_question_stays_answered() -> None:
     assert "gpt-5.6-terra" in note and "0.289" in note
     block = MAIN_TS[i:MAIN_TS.index("};", i)]
     ids = set(re.findall(r'"([^"]+)":', block))
-    # Sonnet 5.6 and Helium joined on their own measurements (D-732): neither
-    # can stop thinking at its lowest level.
+    # Sonnet 5.6 and Helium (D-732) and Mistral Large 4 (D-737) joined on their
+    # own measurements: none can stop thinking at its lowest level.
     assert ids == {"gemini/gemini-3.1-pro-preview", "claude-sonnet-5-6",
-                   "gemini/gemini-helium"}, (
+                   "gemini/gemini-helium", "mistral/mistral-large-latest"}, (
         f"thinking multipliers changed to {sorted(ids)} — the measurement says "
         f"no GPT-5.x or Gemini 2.5 entry is warranted"
     )

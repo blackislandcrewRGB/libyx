@@ -122,7 +122,7 @@ def test_other_providers_off_levers_are_untouched() -> None:
     assert _translate_thinking_kwargs("gemini/gemini-3.6-flash") == {
         "reasoning_effort": "low"}
     assert _translate_thinking_kwargs("gpt-5.4") == {}
-    assert _translate_thinking_kwargs("mistral/mistral-large-latest") == {}
+    assert _translate_thinking_kwargs("mistral/mistral-small-latest") == {}
 
 
 @pytest.mark.parametrize("model", BOTH)
@@ -636,7 +636,7 @@ def test_other_providers_are_untouched_at_every_level(level: str) -> None:
     assert _translate_thinking_kwargs("gemini/gemini-3.6-flash") == {
         "reasoning_effort": "low"}
     assert _translate_thinking_kwargs("gpt-5.4") == {}
-    assert _translate_thinking_kwargs("mistral/mistral-large-latest") == {}
+    assert _translate_thinking_kwargs("mistral/mistral-small-latest") == {}
 
 
 @pytest.mark.parametrize("level", ["off", "low", "high", "max"])

@@ -161,6 +161,13 @@ _ANTHROPIC_REASONING_OUTPUT_TOKENS = 64000
 # the model — `low` measured no thinking at all on a real 64-block batch.
 _GEMINI_REASONING_OUTPUT_TOKENS = 64000
 
+# …and Mistral Large 4, which cannot stop reasoning at all: `low` is its floor
+# and `none` is a 400 (D-737). Always raised, because the thinking is always there.
+_MISTRAL_REASONING_OUTPUT_TOKENS = 64000
+# …and the clock that ceiling needs. Measured at ~70 output tokens/s: 32 blocks
+# took 164 and 187 s, so a full 64-block batch would outlive the provider's 300 s.
+_MISTRAL_REASONING_TIMEOUT_S = 1200.0
+
 
 def _max_output_tokens_for(model_id: str) -> int:
     """Output-token ceiling for one batch reply.
@@ -199,6 +206,8 @@ def _max_output_tokens_for(model_id: str) -> int:
     # the model being the one the level reaches.
     if _gemini_reasoning_raised(model_id):
         return _GEMINI_REASONING_OUTPUT_TOKENS
+    if mistral_always_reasons(model_id):
+        return _MISTRAL_REASONING_OUTPUT_TOKENS
     return _MAX_OUTPUT_TOKENS
 
 
@@ -914,7 +923,7 @@ def _ensure_litellm():
 # to warm each provider's lazily-imported config — the exact model doesn't matter.
 _WARMUP_MODELS: tuple[str, ...] = (
     "claude-sonnet-5",
-    "gpt-4.1",
+    "gpt-5.4",
     "gemini/gemini-3.1-pro-preview",
     "mistral/mistral-large-latest",
     "deepseek/deepseek-v4-flash",
@@ -1344,6 +1353,8 @@ def _timeout_for(model_id: str) -> float:
     # sized for. See _GEMINI_REASONING_TIMEOUT_S.
     if _gemini_reasoning_raised(model_id):
         return _GEMINI_REASONING_TIMEOUT_S
+    if mistral_always_reasons(model_id):
+        return _MISTRAL_REASONING_TIMEOUT_S
     provider = _provider_from_model(model_id)
     return _LITELLM_TIMEOUT_OVERRIDES.get(provider, _LITELLM_TIMEOUT_DEFAULT)
 
@@ -1552,7 +1563,7 @@ _CHAPTER_PARALLEL_PROVIDERS: frozenset[str] = frozenset(
 #
 # The cost is real and accepted: on Tier 2 gpt-4.1 has 450 000 and could carry
 # eight. Excluding it outright trades that away for a control that never lies,
-# on a model that retires in October. Matched on the BARE id, exactly — 
+# on a model that has since left the picker. Matched on the BARE id, exactly — 
 # `gpt-4.1-mini` has 200 000 even on Tier 1 and is deliberately NOT here.
 _NO_CHAPTER_PARALLEL_MODELS: frozenset[str] = frozenset({"gpt-4.1", "o3"})
 
@@ -3146,10 +3157,31 @@ def model_output_ceiling(model: str) -> int | None:
 def critic_thinking_kwargs(model: str) -> dict:
     """The reviewer's thinking level. `{}` — the provider's default — for every
     model but those whose row names one (`GeminiCaps.critic_level`, D-733)."""
+    if mistral_always_reasons(model):
+        # Its thinking shares the reviewer's 8 192-token reply (D-737).
+        return _mistral_low_thinking(model)
     caps = gemini_caps(model)
     if caps is None or caps.critic_level is None:
         return {}
     return gemini_thinking_lever(model, caps.critic_level)
+
+
+def mistral_always_reasons(model: str) -> bool:
+    """True for native Mistral Large, whose `-latest` alias is Large 4 (D-737).
+
+    It reasons on every call and refuses `none`. Large 3 (`-2512`) does not
+    reason and is not matched; nor is somebody else's server or gateway.
+    """
+    bare = (model or "").strip().lower().removeprefix("mistral/")
+    return bare == "mistral-large-latest" or bare.startswith("mistral-large-4")
+
+
+def _mistral_low_thinking(model: str) -> dict:
+    """`low`, the floor. In `extra_body` because litellm 1.91.3 refuses the plain
+    kwarg for every Mistral id but magistral (UnsupportedParamsError)."""
+    if not mistral_always_reasons(model):
+        return {}
+    return {"extra_body": {"reasoning_effort": "low"}}
 
 
 def gemini_ignores_sampling(model: str) -> bool:
@@ -3617,6 +3649,7 @@ def _translate_thinking_kwargs(model: str) -> dict:
     """
     kw = dict(_gemini_low_thinking(model))
     kw.update(anthropic_thinking_kwargs(model))
+    kw.update(_mistral_low_thinking(model))
     if _deepseek_disable_thinking(model):
         kw.setdefault("extra_body", {}).update(_deepseek_thinking_body())
     return kw
@@ -3735,7 +3768,13 @@ def _extraction_thinking_kwargs(model: str) -> dict:
         # `off` still means off — the level is the user's switch, and the
         # measured-safe configuration is one click away if this proves worse.
         return {"extra_body": _deepseek_thinking_body()}
-    return {}
+    return _mistral_low_thinking(model)
+
+
+def _single_block_max_tokens(model: str) -> int:
+    """The reply cap for a one-block rescue call: 4096, or room to think as well
+    on the model that cannot stop thinking."""
+    return _MISTRAL_REASONING_OUTPUT_TOKENS if mistral_always_reasons(model) else 4096
 
 
 # The extraction ceiling for one structured-output call. Mirrors
@@ -3773,6 +3812,8 @@ def _extraction_max_tokens(model: str, default: int) -> int:
     """
     if _provider_from_model(model) == "deepseek":
         return max(default, _DEEPSEEK_EXTRACTION_OUTPUT_TOKENS)
+    if mistral_always_reasons(model):
+        return max(default, _MISTRAL_REASONING_OUTPUT_TOKENS)
     return default
 
 
@@ -8360,7 +8401,7 @@ async def _translate_single_block(
                 _caller="_translate_single_block",
                 model=model,
                 messages=messages,
-                max_tokens=4096,
+                max_tokens=_single_block_max_tokens(model),
                 **_translate_thinking_kwargs(model),
             )
         except _PROVIDER_ERRORS as exc:
@@ -8449,7 +8490,7 @@ async def _translate_single_block_self_correct(
                 _build_system_message(system, model),
                 {"role": "user", "content": original_html},
             ],
-            max_tokens=4096,
+            max_tokens=_single_block_max_tokens(model),
             **_translate_thinking_kwargs(model),
         )
     except _PROVIDER_ERRORS as exc:
@@ -8509,7 +8550,7 @@ async def _translate_single_block_plaintext(
                 _build_system_message(system, model),
                 {"role": "user", "content": plain_text},
             ],
-            max_tokens=4096,
+            max_tokens=_single_block_max_tokens(model),
             **_translate_thinking_kwargs(model),
         )
     except _PROVIDER_ERRORS as exc:
@@ -10080,7 +10121,7 @@ async def _polish_single_block(
                 _build_system_message(system_message, model),
                 {"role": "user", "content": html},
             ],
-            max_tokens=4096,
+            max_tokens=_single_block_max_tokens(model),
             temperature=1.0,
             **_translate_thinking_kwargs(model),
         )

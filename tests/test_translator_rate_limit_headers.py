@@ -200,11 +200,11 @@ class TestTimeoutFor:
     both shapes appear in the codebase."""
 
     def test_mistral_prefixed_uses_override(self):
-        assert _timeout_for("mistral/mistral-large-latest") == 300.0
+        assert _timeout_for("mistral/mistral-small-latest") == 300.0
 
     def test_mistral_unprefixed_uses_override(self):
-        # _provider_from_model recognises bare "mistral-large-latest"
-        assert _timeout_for("mistral-large-latest") == 300.0
+        # _provider_from_model recognises bare "mistral-small-latest"
+        assert _timeout_for("mistral-small-latest") == 300.0
 
     def test_anthropic_uses_override(self):
         assert _timeout_for("anthropic/claude-sonnet-4-6") == 300.0

@@ -2068,7 +2068,8 @@ details.error-detail pre {
 }
 
 /* ── Glossary peek modal ─────────────────────────────────────────────────── */
-#glossary-peek-modal {
+#glossary-peek-modal,
+#licences-modal {
   border: 0.5px solid var(--border);
   border-radius: var(--radius-modal);
   background: var(--surface-2);
@@ -2076,7 +2077,8 @@ details.error-detail pre {
   padding: 0;
   box-shadow: var(--modal-shadow);
 }
-#glossary-peek-modal::backdrop {
+#glossary-peek-modal::backdrop,
+#licences-modal::backdrop {
   background: var(--scrim);
   backdrop-filter: blur(2px);
 }
@@ -2088,6 +2090,14 @@ details.error-detail pre {
   display: flex;
   flex-direction: column;
   gap: 1.4rem;
+}
+.licences-text {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
 }
 .gp-section h3 {
   font-size: 11px;
@@ -9015,6 +9025,20 @@ button.cmp-gutter-mark:hover { transform: translateY(-1px); }
 }
 
 /* Update-available dialog */
+.whats-new-lead {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+}
+.whats-new-also {
+  margin: 1.4rem 0 0.6rem;
+  font-size: 13px;
+}
+.update-dialog-notes .btn-link {
+  font-size: inherit;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
 .update-dialog-notes {
   margin-top: 0.75rem;
   max-height: 220px;

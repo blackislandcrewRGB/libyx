@@ -667,8 +667,6 @@ const RATES: Record<string, ModelRates> = {
   // the same bill. That is the opposite of the Sonnet 4.6 → 5 step, where an
   // unchanged-looking rate hid a ~37% larger token count.
   "claude-opus-5":                 { input: 5.00, output: 25.00, cacheWrite: 10.00, cacheRead: 0.50 },
-  "gpt-4.1":                       { input: 2.00, output:  8.00, cacheWrite: 0,     cacheRead: 0.50 },
-  "gpt-4.1-mini":                  { input: 0.40, output:  1.60, cacheWrite: 0,     cacheRead: 0.10 },
   // GPT-5.x cacheRead is 10% of input (90% cached-input discount) — NOT the 25%
   // the GPT-4.1 era and o3 use. These four carried the 4.1 ratio until
   // 2026-07-16 and over-stated every cached read by 2.5×. Keep in sync with
@@ -719,7 +717,8 @@ const RATES: Record<string, ModelRates> = {
   // Medium repriced 2026-08-14: the alias moved (mistral-medium-2508 ->
   // mistral-medium-2604, i.e. Medium 3.1 -> 3.5), not the price of a model.
   "mistral/mistral-medium-latest": { input: 1.50, output:  7.50, cacheWrite: 0,     cacheRead: 0.15 },
-  "mistral/mistral-large-latest":  { input: 0.50, output:  1.50, cacheWrite: 0,     cacheRead: 0.05 },
+  // Large repriced 2026-12-29: the alias moved from Large 3 to Large 4 (D-737).
+  "mistral/mistral-large-latest":  { input: 0.70, output:  2.10, cacheWrite: 0,     cacheRead: 0.07 },
   // DeepSeek — automatic on-disk prefix cache, no billed write. The cacheRead
   // ratio is unlike every other row here: ~1/31st of input, not the usual
   // 1/10th. Do not "normalise" it.
@@ -1030,6 +1029,9 @@ const THINKING_OUTPUT_MULT: Record<string, number> = {
   // Same at Low: 0 on 12 plain blocks, but 0-1 007 tokens on one paragraph
   // (n=7). Roughly fixed per request, so ~10 % of a full-size batch.
   "gemini/gemini-helium": 1.2,
+  // Mistral Large 4 always reasons; at `low`, its floor, one real chapter in two
+  // 32-block batches came to 2.71x and 2.51x the answer (2026-12-29).
+  "mistral/mistral-large-latest": 2.7,
 };
 
 // ── …and Anthropic, where thinking is a CHOICE (Advanced options) ──────────
@@ -3920,6 +3922,9 @@ function restoreNamePolicy(): void {
 // provider, whose key the user may not even have.
 const RETIRED_MODEL_SUCCESSORS: Record<string, string> = {
   "gemini/gemini-4-argon": "gemini/gemini-4-carbon",   // D-732
+  // OpenAI shuts both down on 2027-01-14 and names this replacement (D-737).
+  "gpt-4.1":      "gpt-6-luna",
+  "gpt-4.1-mini": "gpt-6-luna",
 };
 
 function carryRetiredModelChoices(): void {
@@ -5685,6 +5690,20 @@ async function runUpdateCheck(silent: boolean): Promise<void> {
   }
 }
 
+// Release notes are plain text; a web address in them becomes a link that opens
+// in the browser. Built from text nodes, so nothing in the notes is ever markup.
+function fillWithLinks(box: HTMLElement, text: string): void {
+  box.replaceChildren(...text.split(/(https:\/\/[^\s<>"]*[^\s<>".,;:!?)])/).map((part, i) => {
+    if (i % 2 === 0) return document.createTextNode(part);
+    const link = document.createElement("button");
+    link.type = "button";
+    link.className = "btn-link";
+    link.textContent = part;
+    link.addEventListener("click", () => { openUrl(part).catch(() => {}); });
+    return link;
+  }));
+}
+
 // Launch-time prompt: Update now / Later / Skip this version. A skipped version
 // is remembered so it never re-nags; a newer version (different string) clears
 // the suppression on its own.
@@ -5695,7 +5714,7 @@ function _maybePromptUpdate(update: Update): void {
       ? t("update.dialog.versionWithCurrent", { version: update.version, current: update.currentVersion })
       : t("update.dialog.version", { version: update.version }));
   const notes = (update.body ?? "").trim();
-  updateDialogNotes.textContent = notes;
+  fillWithLinks(updateDialogNotes, notes);
   updateDialogNotes.hidden      = notes.length === 0;
   updateDialogProgWrap.hidden   = true;
   updateDialogNowBtn.disabled   = false;
@@ -7009,7 +7028,7 @@ const termsGateDetails  = $("terms-gate-details")  as HTMLDetailsElement;
 // in Rust-backed storage (ui_flags.json) for the same reason as the library
 // intro: WebView2 localStorage can drop its last writes on an unclean Windows
 // exit. localStorage mirrors it as a fast path.
-const WHATS_NEW_REVISION = 1;
+const WHATS_NEW_REVISION = 2;
 const WHATS_NEW_FLAG = `whatsNewV${WHATS_NEW_REVISION}Seen`;
 const LS_KEY_WHATS_NEW_SEEN = `libyx.${WHATS_NEW_FLAG}`;
 
@@ -38292,9 +38311,9 @@ const TIER_ORDER = ["frontier", "high", "mid", "budget"] as const;
 // newer name is not a capability report.
 const TIER_MODELS: Record<string, readonly string[]> = {
   frontier: ["claude-opus-5", "claude-opus-5-6", "claude-opus-4-8", "gemini/gemini-4-carbon", "gpt-5.6-sol", "gpt-6-sol", "gpt-6.1-sol", "gpt-6.2-sol", "gpt-5.5", "gemini/gemini-3.1-pro-preview", "gpt-5.6-terra", "gpt-5.4", "claude-sonnet-5", "claude-sonnet-5-5", "claude-sonnet-5-6", "deepseek/deepseek-v4-pro"],
-  high:     ["claude-sonnet-4-6", "gpt-5.4-mini", "gpt-4.1"],
+  high:     ["claude-sonnet-4-6", "gpt-5.4-mini"],
   mid:      ["gemini/gemini-3.8-flash", "gemini/gemini-helium", "gpt-6.1-terra", "gpt-5.6-luna", "gpt-6-luna", "mistral/mistral-medium-latest", "mistral/mistral-large-latest"],
-  budget:   ["gemini/gemini-3.1-flash-lite", "gemini/gemini-3.5-flash-lite", "claude-haiku-4-5-20251001", "claude-haiku-5-5", "gpt-5.4-nano", "gpt-4.1-mini", "mistral/mistral-small-latest", "deepseek/deepseek-v4-flash"],
+  budget:   ["gemini/gemini-3.1-flash-lite", "gemini/gemini-3.5-flash-lite", "claude-haiku-4-5-20251001", "claude-haiku-5-5", "gpt-5.4-nano", "mistral/mistral-small-latest", "deepseek/deepseek-v4-flash"],
 };
 const TIER_OF: Record<string, string> = Object.fromEntries(
   Object.entries(TIER_MODELS).flatMap(([tier, ids]) => ids.map(id => [id, tier])),
@@ -41210,7 +41229,8 @@ const MODEL_DISPLAY_NAMES: Record<string, string> = {
   // Google: 2.5 Flash is still GA there. See app/pricing.py for the full note.)
   "gemini/gemini-2.5-flash":        "Gemini 2.5 Flash",
   "gemini/gemini-2.5-pro":          "Gemini 2.5 Pro",
-  "mistral/mistral-large-latest":   "Mistral Large 3",
+  "mistral/mistral-large-latest":   "Mistral Large 4",
+  "mistral/mistral-large-2512":     "Mistral Large 3",
   "mistral/mistral-medium-latest":  "Mistral Medium 3.5",
   "gpt-5.4":                        "GPT-5.4",
   "gpt-5.4-mini":                   "GPT-5.4 Mini",
@@ -43287,6 +43307,9 @@ window.addEventListener("DOMContentLoaded", async () => {
   libraryIntroClose.addEventListener("click", () => libraryIntroModal.close());
   libraryIntroGotIt.addEventListener("click", () => libraryIntroModal.close());
   whatsNewClose.addEventListener("click", () => whatsNewModal.close());
+  $("whats-new-source").addEventListener("click", () => {
+    openUrl("https://github.com/blackislandcrewRGB/libyx").catch(() => {});
+  });
   whatsNewGotIt.addEventListener("click", () => whatsNewModal.close());
   geminiFreeTierClose.addEventListener("click", () => geminiFreeTierModal.close());
   geminiFreeTierGotIt.addEventListener("click", () => geminiFreeTierModal.close());
@@ -44459,6 +44482,23 @@ window.addEventListener("DOMContentLoaded", async () => {
   // ── Missing-key Settings links inside provider panels ─────────────────────
   document.querySelectorAll<HTMLButtonElement>(".missing-key-settings-btn").forEach(btn => {
     btn.addEventListener("click", () => openSettings(btn.dataset.openProvider));
+  });
+
+  // ── Open source (Settings modal) ──────────────────────────────────────────
+  const licencesModal = $("licences-modal") as HTMLDialogElement;
+  $("open-source-code-btn").addEventListener("click", () => {
+    openUrl("https://github.com/blackislandcrewRGB/libyx").catch(() => {});
+  });
+  $("licences-close-btn").addEventListener("click", () => licencesModal.close());
+  $("show-licences-btn").addEventListener("click", async () => {
+    const box = $("licences-text");
+    if (!box.textContent) {
+      try { box.textContent = await invoke<string>("third_party_licences"); }
+      catch { box.textContent = ""; }
+    }
+    // A build without the file (a developer run) still says where they are.
+    if (!box.textContent) box.textContent = t("settings.openSource.missing");
+    licencesModal.showModal();
   });
 
   // ── Report a bug (Settings modal) ─────────────────────────────────────────

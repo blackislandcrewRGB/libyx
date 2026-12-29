@@ -745,6 +745,8 @@ section .inner {
   .why-grid { grid-template-columns: 1fr; }
   .detail-grid { grid-template-columns: 1fr; }
   .site-nav { gap: 1rem; }
+  /* Five items do not fit beside the wordmark; the footer has the link too. */
+  .site-nav .nav-wide { display: none; }
   .btn-group { flex-direction: column; align-items: center; }
   .site-footer .inner { flex-direction: column; text-align: center; }
   .footer-links { justify-content: center; }

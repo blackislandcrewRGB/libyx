@@ -454,7 +454,9 @@ def test_only_helium_is_capped_in_the_reviewer(monkeypatch) -> None:
     from app.models import MODELS
 
     low = {"thinkingConfig": {"thinkingLevel": "low"}}
-    assert {m.id for m in MODELS if T.critic_thinking_kwargs(m.id)} == {"gemini/gemini-helium"}
+    # Mistral Large 4 cannot stop reasoning, so it is held to low here too (D-737).
+    assert {m.id for m in MODELS if T.critic_thinking_kwargs(m.id)} == {
+        "gemini/gemini-helium", "mistral/mistral-large-latest"}
 
     class Seen(Exception):
         pass

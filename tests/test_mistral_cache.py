@@ -153,16 +153,16 @@ def test_anthropic_response_unaffected_by_mistral_normalization() -> None:
 
 def test_mistral_large_cache_hit_priced_at_10_percent() -> None:
     """Post-normalization Mistral bucket: cached portion is priced at
-    cache_read_per_mtok ($0.05 = 10% of input $0.50). A 1M-token call
+    cache_read_per_mtok ($0.07 = 10% of input $0.70). A 1M-token call
     with 800K cache hits should cost roughly:
 
-      200,000 × $0.50/M = $0.10  (uncached input)
-      800,000 × $0.05/M = $0.04  (cache_read at 10% rate)
-      300,000 × $1.50/M = $0.45  (output)
+      200,000 × $0.70/M = $0.14  (uncached input)
+      800,000 × $0.07/M = $0.056 (cache_read at 10% rate)
+      300,000 × $2.10/M = $0.63  (output)
                           ───────
-                          $0.59 USD
+                          $0.83 USD
 
-    Without the cache discount (pre-fix): 1,000,000 × $0.50 = $0.50 just
+    Without the cache discount (pre-fix): 1,000,000 × $0.70 = $0.70 just
     for input, missing the discount on the cached portion.
     """
     normalized_bucket = {
@@ -173,9 +173,9 @@ def test_mistral_large_cache_hit_priced_at_10_percent() -> None:
         },
     }
     expected_usd = (
-        200_000 * 0.50
-        + 800_000 * 0.05
-        + 300_000 * 1.50
+        200_000 * 0.70
+        + 800_000 * 0.07
+        + 300_000 * 2.10
     ) / 1_000_000
     actual = compute_cost_usd(normalized_bucket)
     assert abs(actual - expected_usd) < 1e-10, (

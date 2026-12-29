@@ -322,13 +322,3 @@ def test_a_rate_is_not_printed_twice_on_one_card():
     assert checked >= 5, \
         f"only {checked} card(s) had both an ⓘ and a description — this test " \
         f"proves nothing if the key naming changed"
-
-
-def test_the_same_fact_is_marked_the_same_way_on_sibling_cards():
-    """GPT-4.1 got the Deprecating badge; GPT-4.1 Mini stated the identical fact
-    in prose only, so one was scannable and one was not."""
-    for name in ("GPT-4.1 Mini", "GPT-4.1<"):
-        idx = HTML.index(f'<div class="model-card-name">{name}')
-        card = HTML[idx:idx + 700]
-        assert "model-card-badge--deprecating" in card, \
-            f"{name.rstrip('<')} no longer carries the retirement badge its sibling has"

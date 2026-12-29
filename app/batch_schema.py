@@ -1140,14 +1140,11 @@ def _mistral_body(req: SchemaRequest) -> dict:
     wire. Measured — 915 prompt tokens in this shape and in realtime, on the
     same prompt and sample.
 
-    No temperature and no thinking, and here that is not merely inherited from
-    the module header: `_extraction_thinking` returns {} for every Mistral model
-    in the picker, because `_extraction_thinking_kwargs` has no Mistral branch.
-    It is asked anyway rather than skipped — litellm gives `magistral` models
-    `reasoning_effort`, and if one ever enters the picker this arm must follow
-    realtime rather than quietly stop.
+    No temperature, and a thinking level only for Mistral Large, which cannot
+    stop reasoning (D-737). Realtime carries it in litellm's `extra_body`; this
+    body IS the wire, so the wrapper comes off.
     """
-    thinking = _extraction_thinking(req)
+    thinking = _extraction_thinking(req).get("extra_body") or {}
     return {
         "model": _strip_litellm_prefix(req.model),
         "messages": [
@@ -1167,7 +1164,7 @@ def _mistral_body(req: SchemaRequest) -> dict:
             },
         },
         "max_tokens": req.max_tokens,
-        # Spread LAST and empty for every model the picker offers.
+        # Spread LAST; empty for every Mistral model but Large.
         **thinking,
     }
 
@@ -1237,11 +1234,11 @@ def _mistral_text(content) -> str:
     complete glossary would be thrown away as a prompt defect. The asymmetry is
     total: the guard costs a string scan, and its absence costs the answer.
     """
+    from app.batch_providers import mistral_answer_text
     from app.translator import _strip_code_fences
 
-    if not isinstance(content, str):
-        return ""
-    return _strip_code_fences(content)
+    # A reasoning reply is a list of parts, not a string (D-737).
+    return _strip_code_fences(mistral_answer_text(content) or "")
 
 
 def _mistral_usage(cid: str, body: dict) -> "dict | None":

@@ -104,7 +104,7 @@ try {
     await evaluate(`
       sessionStorage.setItem(${JSON.stringify(SCENARIO_KEY)}, ${JSON.stringify(scenario)});
       for (const k of Object.keys(localStorage)) if (k.startsWith("libyx.")) localStorage.removeItem(k);
-      for (const k of ["libyx.termsAcceptedV1","libyx.libraryIntroSeen","libyx.whatsNewV1Seen","libyx.onboardingCompleted"]) localStorage.setItem(k, "1");
+      for (const k of ["libyx.termsAcceptedV1","libyx.libraryIntroSeen","libyx.whatsNewV2Seen","libyx.onboardingCompleted"]) localStorage.setItem(k, "1");
       "ok"`);
     await send("Page.navigate", { url: "http://localhost:1420/" });
     await sleep(3000);

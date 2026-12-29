@@ -226,6 +226,19 @@ cp -R "dist/${SIDECAR_NAME}/_internal" "$INTERNAL_DEST"
 echo "  Binary:    $BINARY_DEST ($(du -sh "$BINARY_DEST" | cut -f1))"
 echo "  _internal: $INTERNAL_DEST ($(du -sh "$INTERNAL_DEST" | cut -f1))"
 
+# 3a. Licence texts of everything just bundled (D-737). Run by the interpreter
+#     that ran PyInstaller, because that is whose packages are inside. Fails the
+#     build if a component has no licence text.
+if [ "$TARGET_ARCH" = "x86_64" ]; then
+    arch -x86_64 "${X86_VENV}/bin/python" scripts/collect_licenses.py \
+        --bundle "dist/${SIDECAR_NAME}" --target x86_64-apple-darwin \
+        --out "$INTERNAL_DEST/THIRD_PARTY_LICENSES.txt"
+else
+    "$(head -1 "$(command -v pyinstaller)" | sed 's|^#!||')" scripts/collect_licenses.py \
+        --bundle "dist/${SIDECAR_NAME}" --target aarch64-apple-darwin \
+        --out "$INTERNAL_DEST/THIRD_PARTY_LICENSES.txt"
+fi
+
 # 3b. Deep-sign Mach-O binaries in _internal/ with Developer ID (CI only).
 #
 # Why here: PyInstaller ad-hoc-signs .so/.dylib files; Apple's notarytool

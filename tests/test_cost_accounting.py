@@ -29,8 +29,10 @@ from app.pricing import (
 
 
 @pytest.mark.parametrize("raw,expected", [
-    ("mistral-large-2512", "mistral/mistral-large-latest"),
-    ("mistral/mistral-large-2512", "mistral/mistral-large-latest"),
+    # Large 3 kept its own row when `latest` moved to Large 4 at another price (D-737).
+    ("mistral-large-2512", "mistral/mistral-large-2512"),
+    ("mistral/mistral-large-2512", "mistral/mistral-large-2512"),
+    ("mistral-large-4-0", "mistral/mistral-large-latest"),
     ("mistral-small-2603", "mistral/mistral-small-latest"),
     ("mistral/mistral-small-2603", "mistral/mistral-small-latest"),
     ("mistral-medium-2508", "mistral/mistral-medium-latest"),  # pre-existing alias

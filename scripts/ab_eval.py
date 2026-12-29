@@ -27,7 +27,7 @@ Bias mitigations (from the N13 findings — single-trial LLM judging is too nois
     and the votes averaged — the single most important fix for position bias.
   * Multiple trials per order (majority via a continuous margin score), so the
     judge model must honour `temperature` for the trials to vary (the default
-    judge, gpt-4.1, does; Claude Opus/Sonnet-5 strip temperature, so extra trials
+    judge, Mistral Medium, does; Claude Opus/Sonnet-5 strip temperature, so extra trials
     add little there — pick a temperature-honouring judge, ideally a family
     DIFFERENT from both translators to avoid self-enhancement bias).
   * Paired bootstrap over segments for a 95% CI on the mean preference.
@@ -75,10 +75,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 # ── Defaults ─────────────────────────────────────────────────────────────────
 
-# gpt-4.1 is the default judge on purpose: strong, honours `temperature` (so the
-# multi-trial majority works), emits clean JSON, is not a reasoning model (no
-# hidden-token cost or temperature-strip), and OpenAI is often neither translator.
-DEFAULT_JUDGE_MODEL = "gpt-4.1"
+# The judge must honour `temperature` (so the multi-trial majority works) and not
+# reason (no hidden-token cost). gpt-4.1 filled the seat until OpenAI announced its
+# shutdown for 2027-01-14; the GPT-5 family strips temperature, so the seat goes to
+# Mistral Medium. Results judged by the two are NOT comparable (D-737).
+DEFAULT_JUDGE_MODEL = "mistral/mistral-medium-latest"
 DEFAULT_SEGMENTS = 100
 DEFAULT_TRIALS = 3           # per position order → 2×trials judgments per segment
 DEFAULT_MIN_CHARS = 120      # skip headings / one-liners with little signal

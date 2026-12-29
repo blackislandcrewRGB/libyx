@@ -82,7 +82,7 @@ def test_other_providers_keep_their_own_clocks() -> None:
     change is one entry, not a floor under everything."""
     assert _timeout_for("deepseek/deepseek-v4-pro") == 1200.0
     assert _timeout_for("claude-haiku-4-5-20251001") == 300.0
-    assert _timeout_for("mistral/mistral-large-latest") == 300.0
+    assert _timeout_for("mistral/mistral-small-latest") == 300.0
     assert _timeout_for("gemini/gemini-3.1-pro-preview") == 120.0
 
 

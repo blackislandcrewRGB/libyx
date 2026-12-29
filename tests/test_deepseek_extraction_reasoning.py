@@ -88,7 +88,7 @@ def test_direct_deepseek_is_raised_from_every_pass_constant(model, default):
     "claude-haiku-4-5-20251001",
     "gemini/gemini-2.5-flash",
     "gpt-5.4-mini",
-    "mistral/mistral-large-latest",
+    "mistral/mistral-small-latest",
     "custom/local-thing",
 ])
 def test_every_other_model_keeps_its_pass_constant(model):

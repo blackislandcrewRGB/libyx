@@ -42,7 +42,7 @@ const foldAllStats = (): Record<string, boolean> =>
  *  boots into the terms dialog and you never reach the app. */
 const seenGates: Record<string, boolean> = {
   termsAcceptedV1: true,
-  whatsNewV1Seen: true,
+  whatsNewV2Seen: true,
   libraryIntroSeen: true,
   geminiFreeTierNoticeSeen: true,
   compareKeysSeen: true,

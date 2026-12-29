@@ -152,19 +152,11 @@ MODELS: tuple[Model, ...] = (
     ),
     Model(
         id="mistral/mistral-large-latest",
-        display_name="Mistral Large 3",
+        display_name="Mistral Large 4",
         provider="mistral",
         cost="$$",
         recommended_for=("pass2",),
         description="Strong on European languages.",
-    ),
-    Model(
-        id="gpt-4.1",
-        display_name="GPT-4.1",
-        provider="openai",
-        cost="$$",
-        recommended_for=("pass2",),
-        description="OpenAI's flagship — strong general translator.",
     ),
     Model(
         id="gpt-5.4",
@@ -217,14 +209,6 @@ MODELS: tuple[Model, ...] = (
         description="Google's newest mid-size model — $1.50/$7.50 per Mtok.",
     ),
     Model(
-        id="gpt-4.1-mini",
-        display_name="GPT-4.1 Mini",
-        provider="openai",
-        cost="$",
-        recommended_for=("pass1", "pass2"),
-        description="OpenAI mini model — cost-efficient, strong on routine tasks.",
-    ),
-    Model(
         id="gpt-5.4-mini",
         display_name="GPT-5.4 Mini",
         provider="openai",
@@ -240,6 +224,9 @@ MODELS: tuple[Model, ...] = (
         recommended_for=("pass1", "pass2"),
         description="Cheapest OpenAI option — best for glossary extraction and high-volume passes.",
     ),
+    # GPT-4.1 and GPT-4.1 Mini — RETIRED from the picker (D-737): OpenAI shuts both
+    # down on 2027-01-14. Pricing, batch-cap and colophon rows stay for old books;
+    # a saved choice follows to GPT-6 Luna, the replacement OpenAI names.
     # o3 — RETIRED from the picker (session 261), same pattern as Gemini 2.5
     # (D-236): out of MODELS, kept in pricing.py + colophon so books already
     # translated with it still cost-account and still name their model.

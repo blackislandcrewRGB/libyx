@@ -2701,6 +2701,22 @@ async fn recover_batch(
 
 // ── EPUB language detection ────────────────────────────────────────────────────
 
+/// The licence texts of everything bundled in this build, written by
+/// `scripts/collect_licenses.py` (D-737). Absent when running without a build.
+#[tauri::command]
+async fn third_party_licences(app: tauri::AppHandle) -> Result<String, String> {
+    let path = app
+        .path()
+        .resource_dir()
+        .map_err(|e| e.to_string())?
+        .join("_internal")
+        .join("THIRD_PARTY_LICENSES.txt");
+    tokio::task::spawn_blocking(move || std::fs::read_to_string(path))
+        .await
+        .map_err(|e| e.to_string())?
+        .map_err(|e| e.to_string())
+}
+
 /// Read `<dc:language>` from an EPUB's OPF metadata and return a display name.
 ///
 /// EPUB is a ZIP archive.  The OPF location is declared in
@@ -2835,7 +2851,9 @@ fn read_epub_stats_sync(epub_path: &str) -> Result<EpubStats, String> {
     for i in 0..archive.len() {
         let entry = archive.by_index(i)
             .map_err(|e| format!("ZIP read error at index {i}: {e}"))?;
-        let name = entry.name().to_ascii_lowercase();
+        // An entry whose name cannot be decoded is no chapter; skip it, as the
+        // extension test below would have.
+        let Ok(name) = entry.name().map(|n| n.to_ascii_lowercase()) else { continue };
         if (name.ends_with(".xhtml") || name.ends_with(".html")
             || name.ends_with(".htm") || name.ends_with(".xml"))
             && !name.starts_with("meta-inf/")
@@ -6114,6 +6132,7 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            third_party_licences,
             start_translation,
             start_batch_translation,
             start_glossary,
@@ -7750,8 +7769,8 @@ mod tests {
         use std::io::Write;
         let f = NamedTempFile::new().unwrap();
         let mut w = zip::ZipWriter::new(std::fs::File::create(f.path()).unwrap());
-        let opts: zip::write::FileOptions<'_, ()> =
-            zip::write::FileOptions::default()
+        let opts =
+            zip::write::SimpleFileOptions::default()
                 .compression_method(zip::CompressionMethod::Stored);
         for (name, size) in entries {
             w.start_file(*name, opts).unwrap();

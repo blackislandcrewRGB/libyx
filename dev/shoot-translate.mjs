@@ -264,7 +264,7 @@ try {
     await evaluate(`
       sessionStorage.setItem(${JSON.stringify(SCENARIO_KEY)}, ${JSON.stringify(shot.scenario)});
       for (const k of Object.keys(localStorage)) if (k.startsWith("libyx.")) localStorage.removeItem(k);
-      for (const k of ["libyx.termsAcceptedV1","libyx.libraryIntroSeen","libyx.whatsNewV1Seen","libyx.onboardingCompleted"]) localStorage.setItem(k, "1");
+      for (const k of ["libyx.termsAcceptedV1","libyx.libraryIntroSeen","libyx.whatsNewV2Seen","libyx.onboardingCompleted"]) localStorage.setItem(k, "1");
       ${shot.model ? `localStorage.setItem("libyx.translateModel", ${JSON.stringify(shot.model)});` : ""}
       "ok"`);
     await send("Page.navigate", { url: "http://localhost:1420/" });

@@ -94,6 +94,11 @@ try {
     Write-Host "  Binary:    $BinaryDest"
     Write-Host "  _internal: $InternalDest"
 
+    # 3a. Licence texts of everything just bundled (D-737); see build_app.sh.
+    & python scripts\collect_licenses.py --bundle "dist\$SidecarName" `
+        --target x86_64-pc-windows-msvc --out "$InternalDest\THIRD_PARTY_LICENSES.txt"
+    if ($LASTEXITCODE -ne 0) { throw "collect_licenses failed (exit $LASTEXITCODE)" }
+
     # 4. Patch tauri.conf.json (Python preserves JSON structure; not sed/regex)
     # The Python snippet is identical to build_app.sh — forward-slash paths in
     # the JSON literals are intentional; Tauri reads them cross-platform.

@@ -167,9 +167,11 @@ async def _call(model: str, messages: list[dict], *, max_tokens: int,
     from app.translator import (
         _DEEPSEEK_THINKING_OFF,
         _acompletion_with_backoff,
+        _deepseek_disable_thinking,
         _extraction_max_tokens,
         _extraction_thinking_kwargs,
         _gemini_low_thinking,
+        _mistral_low_thinking,
         _translate_thinking_kwargs,
         anthropic_thinking_off,
         gemini_caps,
@@ -181,10 +183,11 @@ async def _call(model: str, messages: list[dict], *, max_tokens: int,
         # (UnsupportedParamsError) — its off is the `low` level above (D-727).
         if gemini_caps(model) is None:
             kw.update(anthropic_thinking_off(model))
-        # Not where the off-lever is an effort level: `thinking: disabled` is a
-        # 400 on those models whichever field carries it.
-        if "output_config" not in kw:
+        # DeepSeek's field goes to DeepSeek only: OpenAI, Google, Anthropic and
+        # Mistral each 400/422 on it, so this call failed on all four (D-737).
+        if _deepseek_disable_thinking(model):
             kw.setdefault("extra_body", {}).update(_DEEPSEEK_THINKING_OFF)
+        kw.update(_mistral_low_thinking(model))
     else:
         kw = (_translate_thinking_kwargs(model) if thinking == "prose"
               else _extraction_thinking_kwargs(model))

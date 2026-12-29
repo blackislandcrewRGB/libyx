@@ -44,7 +44,7 @@ CONSOLE_OUTPUT = 188_280     # console: 188 tn
 API_PROMPT = CONSOLE_INPUT + CONSOLE_CACHED   # 438 369 — what the API reports
 
 
-def _result(usage: dict, model: str = "mistral-large-latest") -> dict:
+def _result(usage: dict, model: str = "mistral-large-2512") -> dict:
     """One Mistral batch output line, in the shape the probe measured."""
     return {
         "custom_id": "chapter_0000",
@@ -115,7 +115,7 @@ def test_a_missing_usage_block_still_returns_none():
 def test_the_model_still_comes_back():
     model, _usage = _extract_mistral_usage(_result(
         {"prompt_tokens": 1, "completion_tokens": 1}))
-    assert model == "mistral-large-latest"
+    assert model == "mistral-large-2512"
 
 
 # ── End to end: the bucket must match the console's three lines ─────────────
@@ -144,7 +144,7 @@ def test_the_bucket_splits_the_way_the_console_bills(monkeypatch):
     finally:
         _aggregator.reset(token)
 
-    bucket = snap["mistral-large-latest"]
+    bucket = snap["mistral-large-2512"]
     assert bucket["prompt_tokens_batch"] == CONSOLE_INPUT
     assert bucket["cache_read_input_tokens_batch"] == CONSOLE_CACHED
     assert bucket["completion_tokens_batch"] == CONSOLE_OUTPUT
@@ -162,7 +162,7 @@ def test_the_price_moves_to_what_the_console_charged():
     from app.pricing import compute_cost_usd
 
     def priced(prompt, cache, mode):
-        return compute_cost_usd({"mistral-large-latest": {
+        return compute_cost_usd({"mistral-large-2512": {
             "calls": 54,
             "prompt_tokens_batch": prompt,
             "cache_read_input_tokens_batch": cache,

@@ -252,7 +252,7 @@ _BATCH_MAX_TOKENS_BY_MODEL: dict[str, int] = {
     "gpt-4.1-mini":               32768,
     # Mistral — the missing entries here were the D-117 root cause (16k
     # fallback truncated 78% of markers on a 245KB chapter). The current
-    # -latest aliases (Small 4/2603, Medium, Large 3/2512) all have 256k
+    # -latest aliases (Small 4, Medium 3.5, Large 4) all have 256k or larger
     # context windows and no separate output cap (prompt + max_tokens must
     # fit in context), so the 64k baseline is safe (verified 2026-06).
     "mistral-small-latest":       64000,
@@ -646,6 +646,7 @@ def _submit_mistral(
                 ],
                 "max_tokens": _batch_max_tokens(model),
                 "temperature": resolved_temp,
+                **_mistral_batch_thinking(model),
             },
         }
         jsonl_lines.append(json.dumps(request_obj, ensure_ascii=False))
@@ -736,9 +737,29 @@ def _extract_mistral_message(response_obj) -> str | None:
         content = body["choices"][0]["message"]["content"]
     except (KeyError, IndexError, TypeError):
         return None
-    if not isinstance(content, str):
-        return content
-    return _strip_code_fences(content)
+    content = mistral_answer_text(content)
+    return None if content is None else _strip_code_fences(content)
+
+
+def mistral_answer_text(content) -> str | None:
+    """The answer in a Mistral `message.content`, without its thinking.
+
+    A string on the models that do not reason. A reasoning reply is a LIST,
+    `[{"type": "thinking", …}, {"type": "text", "text": …}]`, which litellm
+    flattens in realtime and nobody flattens in a batch file (D-737).
+    """
+    if isinstance(content, list):
+        parts = [p.get("text") for p in content
+                 if isinstance(p, dict) and p.get("type") == "text"]
+        return "".join(p for p in parts if isinstance(p, str))
+    return content if isinstance(content, str) else None
+
+
+def _mistral_batch_thinking(model: str) -> dict:
+    """The realtime thinking level as raw body fields: no litellm here, so no
+    `extra_body` wrapper either."""
+    from app.translator import _mistral_low_thinking
+    return dict(_mistral_low_thinking(model).get("extra_body") or {})
 
 
 def _extract_mistral_usage(response_obj) -> tuple[str, dict[str, Any]] | None:
@@ -1323,6 +1344,7 @@ def _submit_mistral_polish_batch(
                     ],
                     "max_tokens": _batch_max_tokens(model),
                     "temperature": temperature,
+                    **_mistral_batch_thinking(model),
                 },
             }, ensure_ascii=False))
 

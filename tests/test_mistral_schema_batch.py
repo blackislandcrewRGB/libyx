@@ -185,16 +185,18 @@ def test_no_temperature_and_no_reasoning_parameters():
 
 
 def test_the_empty_thinking_dict_is_the_owner_s_answer():
-    """Grounds the assertion above: realtime really does send nothing for every
-    Mistral model the picker offers, so "no thinking" is parity rather than an
+    """Grounds the assertion above: realtime really does send nothing for the
+    Mistral models that do not reason, so "no thinking" is parity rather than an
     omission. If litellm or the picker changes, this goes red and the next test
     says what to do about it."""
     from app.translator import _extraction_thinking_kwargs
 
     for model in ("mistral/mistral-small-latest",
-                  "mistral/mistral-medium-latest",
-                  "mistral/mistral-large-latest"):
+                  "mistral/mistral-medium-latest"):
         assert _extraction_thinking_kwargs(model) == {}
+    # Large 4 cannot be stopped, only held to its lowest level (D-737).
+    assert _extraction_thinking_kwargs("mistral/mistral-large-latest") == {
+        "extra_body": {"reasoning_effort": "low"}}
 
 
 def test_the_thinking_owner_is_asked_rather_than_assumed_empty(monkeypatch):
@@ -215,7 +217,7 @@ def test_the_thinking_owner_is_asked_rather_than_assumed_empty(monkeypatch):
     import app.translator as tr
 
     monkeypatch.setattr(tr, "_extraction_thinking_kwargs",
-                        lambda model: {"reasoning_effort": "low"})
+                        lambda model: {"extra_body": {"reasoning_effort": "low"}})
     assert _mistral_body(_req())["reasoning_effort"] == "low"
 
 
@@ -227,7 +229,7 @@ def test_a_judgement_request_opts_out_of_the_cap(monkeypatch):
     import app.translator as tr
 
     monkeypatch.setattr(tr, "_extraction_thinking_kwargs",
-                        lambda model: {"reasoning_effort": "low"})
+                        lambda model: {"extra_body": {"reasoning_effort": "low"}})
     assert "reasoning_effort" not in _mistral_body(_req(cap_thinking=False))
 
 

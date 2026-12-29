@@ -89,7 +89,7 @@ def test_reasoning_off_keeps_the_old_ceiling(model: str) -> None:
 @pytest.mark.parametrize(
     "model",
     ["gpt-5.6-terra", "claude-opus-4-8", "gemini/gemini-3.1-pro",
-     "mistral/mistral-large-latest", "openrouter/deepseek/deepseek-v4-pro"],
+     "mistral/mistral-small-latest", "openrouter/deepseek/deepseek-v4-pro"],
 )
 def test_no_other_provider_is_widened(model: str) -> None:
     """Including an OpenRouter-hosted DeepSeek: that is someone else's ceiling,

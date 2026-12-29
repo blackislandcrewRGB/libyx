@@ -27,12 +27,12 @@ from app.pricing import (
     compute_cost_usd,
 )
 
-# mistral-large-latest: input $0.50, output $1.50, cache_read $0.05/Mtok; batch ×0.5
+# mistral-large-2512: input $0.50, output $1.50, cache_read $0.05/Mtok; batch ×0.5
 IN, OUT, CR, BATCH = 0.50, 1.50, 0.05, 0.5
 
 
 def _mistral_bucket(prompt_b, completion_b, calls, cache_b=0):
-    return {"mistral-large-latest": {
+    return {"mistral-large-2512": {
         "calls": calls,
         "prompt_tokens_batch": prompt_b,
         "completion_tokens_batch": completion_b,
@@ -95,7 +95,7 @@ class TestMistralBatchCacheCredit:
         assert compute_cost_usd(usage, mode="polish-batch") == expected
 
     def test_realtime_mistral_untouched(self):
-        usage = {"mistral-large-latest": {
+        usage = {"mistral-large-2512": {
             "calls": 5, "prompt_tokens": 100_000, "completion_tokens": 20_000,
             "cache_read_input_tokens": 0,
         }}

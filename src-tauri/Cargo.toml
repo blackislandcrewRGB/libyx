@@ -1,6 +1,6 @@
 [package]
 name = "libyx-desktop"
-version = "0.4.8"
+version = "0.4.9"
 description = "Translate EPUB books with your own AI provider keys"
 authors = ["The Libyx authors"]
 license = "AGPL-3.0-or-later"
@@ -31,7 +31,7 @@ tauri-plugin-single-instance = "2"
 tauri-plugin-notification = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-rusqlite = { version = "0.32", features = ["bundled"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
 directories = "5"
 # "net" + "io-util" for the Send-to-e-reader LAN listener (ereader_send.rs). Both
@@ -39,7 +39,7 @@ directories = "5"
 # from silently taking them away.
 tokio = { version = "1", features = ["rt", "time", "net", "io-util"] }
 uuid = { version = "1", features = ["v4"] }
-zip    = { version = "2", default-features = false, features = ["deflate"] }
+zip    = { version = "9", default-features = false, features = ["deflate"] }
 base64 = "0.22"
 regex  = "1"
 

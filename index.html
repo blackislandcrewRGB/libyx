@@ -508,10 +508,8 @@
                 <option value="claude-opus-5-6">Claude Opus 5.6</option>
               </optgroup>
               <optgroup label="OpenAI">
-                <option value="gpt-4.1-mini">GPT-4.1 Mini</option>
                 <option value="gpt-5.4-mini">GPT-5.4 Mini</option>
                 <option value="gpt-5.4-nano">GPT-5.4 Nano</option>
-                <option value="gpt-4.1">GPT-4.1</option>
                 <option value="gpt-5.4">GPT-5.4</option>
                 <option value="gpt-5.5">GPT-5.5</option>
                 <option value="gpt-5.6-luna">GPT-5.6 Luna</option>
@@ -534,7 +532,7 @@
               <optgroup label="Mistral">
                 <option value="mistral/mistral-small-latest">Mistral Small</option>
                 <option value="mistral/mistral-medium-latest">Mistral Medium</option>
-                <option value="mistral/mistral-large-latest">Mistral Large 3</option>
+                <option value="mistral/mistral-large-latest">Mistral Large 4</option>
               </optgroup>
               <optgroup label="DeepSeek (Beta)">
                 <option value="deepseek/deepseek-v4-flash">DeepSeek V4.1 Flash</option>
@@ -634,12 +632,6 @@
             <div class="family-panel" data-family="openai">
               <div class="missing-key-note" hidden><span data-i18n="apiKey.none.openai">No OpenAI API key set.</span> <button class="btn-link missing-key-settings-btn" data-open-provider="openai" type="button" data-i18n="common.addInSettings">Add in Settings →</button></div>
               <p class="sub-hint" data-i18n="translate.model.openaiConcurrencyHint">Running in Realtime, OpenAI can translate up to 8 chapters at once — much faster on a book with several chapters. Libyx reads your account's own per-minute limit for the model you pick and quietly uses fewer if that limit is small. See the OpenAI options box below.</p>
-              <label class="model-card"><input type="radio" name="model-radio" value="gpt-4.1-mini" />
-                <div class="model-card-body">
-                  <div class="model-card-name">GPT-4.1 Mini<span class="model-card-badges"><span class="model-card-badge model-card-badge--deprecating" data-i18n="model.badge.deprecating">Retiring 14 January 2027</span></span></div>
-                  <div class="model-card-meta"><span class="model-card-stars" aria-label="2 out of 5 stars" data-i18n="[title]modelCard.stars.title;[aria-label]rating.s2">★★☆☆☆</span><span class="model-card-price">$</span></div>
-                  <div class="model-card-desc" data-i18n="model.desc.gpt41mini">Lightweight and fast. Suited to quick drafts and shorter books.</div>
-                </div></label>
               <label class="model-card"><input type="radio" name="model-radio" value="gpt-5.4-mini" />
                 <div class="model-card-body">
                   <div class="model-card-name">GPT-5.4 Mini<span class="model-card-info" title="Pricing: $0.75 / $4.50 per million tokens (input / output)." data-i18n="[title]price.gpt54mini">ⓘ</span></div>
@@ -651,12 +643,6 @@
                   <div class="model-card-name">GPT-5.4 Nano</div>
                   <div class="model-card-meta"><span class="model-card-stars" aria-label="2 out of 5 stars" data-i18n="[title]modelCard.stars.title;[aria-label]rating.s2">★★☆☆☆</span><span class="model-card-price">$</span></div>
                   <div class="model-card-desc" data-i18n="model.desc.gpt54nano">OpenAI's cheapest model. Suited to glossary extraction and budget runs.</div>
-                </div></label>
-              <label class="model-card"><input type="radio" name="model-radio" value="gpt-4.1" />
-                <div class="model-card-body">
-                  <div class="model-card-name">GPT-4.1<span class="model-card-badges"><span class="model-card-badge model-card-badge--deprecating" data-i18n="model.badge.deprecating">Retiring 14 January 2027</span></span></div>
-                  <div class="model-card-meta"><span class="model-card-stars" aria-label="4 out of 5 stars" data-i18n="[title]modelCard.stars.title;[aria-label]rating.s4">★★★★☆</span><span class="model-card-price">$$</span></div>
-                  <div class="model-card-desc" data-i18n="model.desc.gpt41">Legacy all-rounder, superseded by GPT-5.4.</div>
                 </div></label>
               <label class="model-card"><input type="radio" name="model-radio" value="gpt-5.4" />
                 <div class="model-card-body">
@@ -775,9 +761,9 @@
                 </div></label>
               <label class="model-card"><input type="radio" name="model-radio" value="mistral/mistral-large-latest" />
                 <div class="model-card-body">
-                  <div class="model-card-name">Mistral Large 3</div>
+                  <div class="model-card-name">Mistral Large 4</div>
                   <div class="model-card-meta"><span class="model-card-stars" aria-label="3 out of 5 stars" data-i18n="[title]modelCard.stars.title;[aria-label]rating.s3">★★★☆☆</span><span class="model-card-price">$$</span></div>
-                  <div class="model-card-desc" data-i18n="model.desc.mistralLarge">Mistral's frontier model, EU-hosted (data stays in the EU). 256K context. $0.50/$1.50 per Mtok — among the cheapest flagship models.</div>
+                  <div class="model-card-desc" data-i18n="model.desc.mistralLarge">Mistral's frontier model, EU-hosted (data stays in the EU). 1M context. $0.70/$2.10 per Mtok. It always thinks before it answers, so a book costs more than the rate suggests; the estimate includes it.</div>
                 </div></label>
             </div>
 
@@ -1274,10 +1260,8 @@
                   <option value="claude-opus-5-6">Claude Opus 5.6</option>
                 </optgroup>
                 <optgroup label="OpenAI">
-                  <option value="gpt-4.1-mini">GPT-4.1 Mini</option>
                   <option value="gpt-5.4-mini">GPT-5.4 Mini</option>
                   <option value="gpt-5.4-nano">GPT-5.4 Nano</option>
-                  <option value="gpt-4.1">GPT-4.1</option>
                   <option value="gpt-5.4">GPT-5.4</option>
                   <option value="gpt-5.5">GPT-5.5</option>
                   <option value="gpt-5.6-luna">GPT-5.6 Luna</option>
@@ -1300,7 +1284,7 @@
                 <optgroup label="Mistral">
                   <option value="mistral/mistral-small-latest">Mistral Small</option>
                   <option value="mistral/mistral-medium-latest">Mistral Medium</option>
-                  <option value="mistral/mistral-large-latest">Mistral Large 3</option>
+                  <option value="mistral/mistral-large-latest">Mistral Large 4</option>
                 </optgroup>
                 <optgroup label="DeepSeek (Beta)">
                   <option value="deepseek/deepseek-v4-flash">DeepSeek V4.1 Flash</option>
@@ -1413,10 +1397,8 @@
                   <option value="claude-opus-5-6">Claude Opus 5.6</option>
                 </optgroup>
                 <optgroup label="OpenAI">
-                  <option value="gpt-4.1-mini">GPT-4.1 Mini</option>
                   <option value="gpt-5.4-mini">GPT-5.4 Mini</option>
                   <option value="gpt-5.4-nano">GPT-5.4 Nano</option>
-                  <option value="gpt-4.1">GPT-4.1</option>
                   <option value="gpt-5.4">GPT-5.4</option>
                   <option value="gpt-5.5">GPT-5.5</option>
                   <option value="gpt-5.6-luna">GPT-5.6 Luna</option>
@@ -1439,7 +1421,7 @@
                 <optgroup label="Mistral">
                   <option value="mistral/mistral-small-latest">Mistral Small</option>
                   <option value="mistral/mistral-medium-latest">Mistral Medium</option>
-                  <option value="mistral/mistral-large-latest">Mistral Large 3</option>
+                  <option value="mistral/mistral-large-latest">Mistral Large 4</option>
                 </optgroup>
                 <optgroup label="DeepSeek (Beta)">
                   <option value="deepseek/deepseek-v4-flash">DeepSeek V4.1 Flash</option>
@@ -1631,10 +1613,8 @@
                   <option value="claude-opus-5-6">Claude Opus 5.6</option>
                 </optgroup>
                 <optgroup label="OpenAI">
-                  <option value="gpt-4.1-mini">GPT-4.1 Mini</option>
                   <option value="gpt-5.4-mini">GPT-5.4 Mini</option>
                   <option value="gpt-5.4-nano">GPT-5.4 Nano</option>
-                  <option value="gpt-4.1">GPT-4.1</option>
                   <option value="gpt-5.4">GPT-5.4</option>
                   <option value="gpt-5.5">GPT-5.5</option>
                   <option value="gpt-5.6-luna">GPT-5.6 Luna</option>
@@ -1657,7 +1637,7 @@
                 <optgroup label="Mistral">
                   <option value="mistral/mistral-small-latest">Mistral Small</option>
                   <option value="mistral/mistral-medium-latest">Mistral Medium</option>
-                  <option value="mistral/mistral-large-latest">Mistral Large 3</option>
+                  <option value="mistral/mistral-large-latest">Mistral Large 4</option>
                 </optgroup>
                 <optgroup label="DeepSeek (Beta)">
                   <option value="deepseek/deepseek-v4-flash">DeepSeek V4.1 Flash</option>
@@ -1963,10 +1943,8 @@
                         <option value="claude-opus-5-6">Claude Opus 5.6</option>
                       </optgroup>
                       <optgroup label="OpenAI">
-                        <option value="gpt-4.1-mini">GPT-4.1 Mini</option>
                         <option value="gpt-5.4-mini">GPT-5.4 Mini</option>
                         <option value="gpt-5.4-nano">GPT-5.4 Nano</option>
-                        <option value="gpt-4.1">GPT-4.1</option>
                         <option value="gpt-5.4">GPT-5.4</option>
                         <option value="gpt-5.5">GPT-5.5</option>
                         <option value="gpt-5.6-luna">GPT-5.6 Luna</option>
@@ -1989,7 +1967,7 @@
                       <optgroup label="Mistral">
                         <option value="mistral/mistral-small-latest">Mistral Small</option>
                         <option value="mistral/mistral-medium-latest">Mistral Medium</option>
-                        <option value="mistral/mistral-large-latest">Mistral Large 3</option>
+                        <option value="mistral/mistral-large-latest">Mistral Large 4</option>
                       </optgroup>
                       <optgroup label="DeepSeek (Beta)">
                         <option value="deepseek/deepseek-v4-flash">DeepSeek V4.1 Flash</option>
@@ -2377,10 +2355,8 @@
                   <option value="claude-opus-5-6">Claude Opus 5.6</option>
                 </optgroup>
                 <optgroup label="OpenAI">
-                  <option value="gpt-4.1-mini">GPT-4.1 Mini</option>
                   <option value="gpt-5.4-mini">GPT-5.4 Mini</option>
                   <option value="gpt-5.4-nano">GPT-5.4 Nano</option>
-                  <option value="gpt-4.1">GPT-4.1</option>
                   <option value="gpt-5.4">GPT-5.4</option>
                   <option value="gpt-5.5">GPT-5.5</option>
                   <option value="gpt-5.6-luna">GPT-5.6 Luna</option>
@@ -2403,7 +2379,7 @@
                 <optgroup label="Mistral">
                   <option value="mistral/mistral-small-latest">Mistral Small</option>
                   <option value="mistral/mistral-medium-latest">Mistral Medium</option>
-                  <option value="mistral/mistral-large-latest">Mistral Large 3</option>
+                  <option value="mistral/mistral-large-latest">Mistral Large 4</option>
                 </optgroup>
                 <optgroup label="DeepSeek (Beta)">
                   <option value="deepseek/deepseek-v4-flash">DeepSeek V4.1 Flash</option>
@@ -2448,10 +2424,8 @@
                     <option value="claude-opus-5-6">Claude Opus 5.6</option>
                   </optgroup>
                   <optgroup label="OpenAI">
-                    <option value="gpt-4.1-mini">GPT-4.1 Mini</option>
                     <option value="gpt-5.4-mini">GPT-5.4 Mini</option>
                     <option value="gpt-5.4-nano">GPT-5.4 Nano</option>
-                    <option value="gpt-4.1">GPT-4.1</option>
                     <option value="gpt-5.4">GPT-5.4</option>
                     <option value="gpt-5.5">GPT-5.5</option>
                     <option value="gpt-5.6-luna">GPT-5.6 Luna</option>
@@ -2474,7 +2448,7 @@
                   <optgroup label="Mistral">
                     <option value="mistral/mistral-small-latest">Mistral Small</option>
                     <option value="mistral/mistral-medium-latest">Mistral Medium</option>
-                    <option value="mistral/mistral-large-latest">Mistral Large 3</option>
+                    <option value="mistral/mistral-large-latest">Mistral Large 4</option>
                   </optgroup>
                   <optgroup label="DeepSeek (Beta)">
                     <option value="deepseek/deepseek-v4-flash">DeepSeek V4.1 Flash</option>
@@ -2523,10 +2497,8 @@
                     <option value="claude-opus-5-6">Claude Opus 5.6</option>
                   </optgroup>
                   <optgroup label="OpenAI">
-                    <option value="gpt-4.1-mini">GPT-4.1 Mini</option>
                     <option value="gpt-5.4-mini">GPT-5.4 Mini</option>
                     <option value="gpt-5.4-nano">GPT-5.4 Nano</option>
-                    <option value="gpt-4.1">GPT-4.1</option>
                     <option value="gpt-5.4">GPT-5.4</option>
                     <option value="gpt-5.5">GPT-5.5</option>
                     <option value="gpt-5.6-luna">GPT-5.6 Luna</option>
@@ -2549,7 +2521,7 @@
                   <optgroup label="Mistral">
                     <option value="mistral/mistral-small-latest">Mistral Small</option>
                     <option value="mistral/mistral-medium-latest">Mistral Medium</option>
-                    <option value="mistral/mistral-large-latest">Mistral Large 3</option>
+                    <option value="mistral/mistral-large-latest">Mistral Large 4</option>
                   </optgroup>
                   <optgroup label="DeepSeek (Beta)">
                     <option value="deepseek/deepseek-v4-flash">DeepSeek V4.1 Flash</option>
@@ -2593,10 +2565,8 @@
                     <option value="claude-opus-5-6">Claude Opus 5.6</option>
                   </optgroup>
                   <optgroup label="OpenAI">
-                    <option value="gpt-4.1-mini">GPT-4.1 Mini</option>
                     <option value="gpt-5.4-mini">GPT-5.4 Mini</option>
                     <option value="gpt-5.4-nano">GPT-5.4 Nano</option>
-                    <option value="gpt-4.1">GPT-4.1</option>
                     <option value="gpt-5.4">GPT-5.4</option>
                     <option value="gpt-5.5">GPT-5.5</option>
                     <option value="gpt-5.6-luna">GPT-5.6 Luna</option>
@@ -2619,7 +2589,7 @@
                   <optgroup label="Mistral">
                     <option value="mistral/mistral-small-latest">Mistral Small</option>
                     <option value="mistral/mistral-medium-latest">Mistral Medium</option>
-                    <option value="mistral/mistral-large-latest">Mistral Large 3</option>
+                    <option value="mistral/mistral-large-latest">Mistral Large 4</option>
                   </optgroup>
                   <optgroup label="DeepSeek (Beta)">
                     <option value="deepseek/deepseek-v4-flash">DeepSeek V4.1 Flash</option>
@@ -2777,10 +2747,8 @@
                     <option value="claude-opus-5-6">Claude Opus 5.6</option>
                   </optgroup>
                   <optgroup label="OpenAI">
-                    <option value="gpt-4.1-mini">GPT-4.1 Mini</option>
                     <option value="gpt-5.4-mini">GPT-5.4 Mini</option>
                     <option value="gpt-5.4-nano">GPT-5.4 Nano</option>
-                    <option value="gpt-4.1">GPT-4.1</option>
                     <option value="gpt-5.4">GPT-5.4</option>
                     <option value="gpt-5.5">GPT-5.5</option>
                     <option value="gpt-5.6-luna">GPT-5.6 Luna</option>
@@ -2803,7 +2771,7 @@
                   <optgroup label="Mistral">
                     <option value="mistral/mistral-small-latest">Mistral Small</option>
                     <option value="mistral/mistral-medium-latest">Mistral Medium</option>
-                    <option value="mistral/mistral-large-latest">Mistral Large 3</option>
+                    <option value="mistral/mistral-large-latest">Mistral Large 4</option>
                   </optgroup>
                   <optgroup label="DeepSeek (Beta)">
                     <option value="deepseek/deepseek-v4-flash">DeepSeek V4.1 Flash</option>
@@ -2874,18 +2842,12 @@
                 </div>
                 <div class="family-panel" data-polish-family="openai">
                   <div class="missing-key-note" hidden><span data-i18n="apiKey.none.openai">No OpenAI API key set.</span> <button class="btn-link missing-key-settings-btn" data-open-provider="openai" type="button" data-i18n="common.addInSettings">Add in Settings →</button></div>
-                  <label class="model-card"><input type="radio" name="polish-model-radio" value="gpt-4.1-mini" />
-                    <div class="model-card-body"><div class="model-card-name">GPT-4.1 Mini<span class="model-card-badges"><span class="model-card-badge model-card-badge--deprecating" data-i18n="model.badge.deprecating">Retiring 14 January 2027</span></span></div><div class="model-card-desc" data-i18n="polish.model.desc.gpt41mini">Lightweight and fast. Retiring 14 January 2027 — consider GPT-5.4 Mini.</div></div>
-                    <div class="model-card-price">$</div></label>
                   <label class="model-card"><input type="radio" name="polish-model-radio" value="gpt-5.4-mini" />
                     <div class="model-card-body"><div class="model-card-name">GPT-5.4 Mini</div><div class="model-card-desc" data-i18n="polish.model.desc.gpt54mini">OpenAI's small GPT-5 model. $0.75/$4.50 per Mtok, 1M context. A low-cost option for polish.</div></div>
                     <div class="model-card-price">$</div></label>
                   <label class="model-card"><input type="radio" name="polish-model-radio" value="gpt-5.4-nano" />
                     <div class="model-card-body"><div class="model-card-name">GPT-5.4 Nano</div><div class="model-card-desc" data-i18n="polish.model.desc.gpt54nano">OpenAI's cheapest model. Suited to budget polish runs.</div></div>
                     <div class="model-card-price">$</div></label>
-                  <label class="model-card"><input type="radio" name="polish-model-radio" value="gpt-4.1" />
-                    <div class="model-card-body"><div class="model-card-name">GPT-4.1<span class="model-card-badges"><span class="model-card-badge model-card-badge--deprecating" data-i18n="model.badge.deprecating">Retiring 14 January 2027</span></span></div><div class="model-card-desc" data-i18n="polish.model.desc.gpt41">Legacy all-rounder, retiring 14 January 2027 — plan to migrate to GPT-5.4.</div></div>
-                    <div class="model-card-price">$$</div></label>
                   <label class="model-card"><input type="radio" name="polish-model-radio" value="gpt-5.4" />
                     <div class="model-card-body"><div class="model-card-name">GPT-5.4</div><div class="model-card-desc" data-i18n="polish.model.desc.gpt54">OpenAI's mid-tier GPT-5 model. $2.50/$15 per Mtok, 1M context.</div></div>
                     <div class="model-card-price">$$</div></label>
@@ -2947,7 +2909,7 @@
                     <div class="model-card-body"><div class="model-card-name">Mistral Medium</div><div class="model-card-desc" data-i18n="polish.model.desc.mistralMedium">Mistral's mid-tier model, EU-hosted (data stays in the EU).</div></div>
                     <div class="model-card-price">$$</div></label>
                   <label class="model-card"><input type="radio" name="polish-model-radio" value="mistral/mistral-large-latest" />
-                    <div class="model-card-body"><div class="model-card-name">Mistral Large 3</div><div class="model-card-desc" data-i18n="polish.model.desc.mistralLarge">Mistral's frontier model (Mistral Large 3). 256K context, EU-hosted (data stays in the EU). $0.50/$1.50 per Mtok.</div></div>
+                    <div class="model-card-body"><div class="model-card-name">Mistral Large 4</div><div class="model-card-desc" data-i18n="polish.model.desc.mistralLarge">Mistral's frontier model (Mistral Large 4), EU-hosted (data stays in the EU). 1M context. $0.70/$2.10 per Mtok. It always thinks before it answers; the estimate includes it.</div></div>
                     <div class="model-card-price">$$</div></label>
                 </div>
                 <div class="family-panel" data-polish-family="deepseek">
@@ -3066,10 +3028,8 @@
                         <option value="claude-opus-5-6">Claude Opus 5.6</option>
                       </optgroup>
                       <optgroup label="OpenAI">
-                        <option value="gpt-4.1-mini">GPT-4.1 Mini</option>
                         <option value="gpt-5.4-mini">GPT-5.4 Mini</option>
                         <option value="gpt-5.4-nano">GPT-5.4 Nano</option>
-                        <option value="gpt-4.1">GPT-4.1</option>
                         <option value="gpt-5.4">GPT-5.4</option>
                         <option value="gpt-5.5">GPT-5.5</option>
                         <option value="gpt-5.6-luna">GPT-5.6 Luna</option>
@@ -3092,7 +3052,7 @@
                       <optgroup label="Mistral">
                         <option value="mistral/mistral-small-latest">Mistral Small</option>
                         <option value="mistral/mistral-medium-latest">Mistral Medium</option>
-                        <option value="mistral/mistral-large-latest">Mistral Large 3</option>
+                        <option value="mistral/mistral-large-latest">Mistral Large 4</option>
                       </optgroup>
                       <optgroup label="DeepSeek (Beta)">
                         <option value="deepseek/deepseek-v4-flash">DeepSeek V4.1 Flash</option>
@@ -4242,6 +4202,16 @@
             <button id="show-onboarding-again-btn" type="button" class="btn-action btn-secondary" data-i18n="settings.firstRun.show">Show first-run guide again</button>
           </section>
 
+          <!-- Source code + third-party licences ────────────────────── -->
+          <section class="onboarding-replay-row">
+            <h3 class="bug-report-title" data-i18n="settings.openSource.title">Open source</h3>
+            <p class="bug-report-hint" data-i18n="settings.openSource.hint">Libyx is free software, and it is built with the work of many others. Their licenses are included in the app.</p>
+            <div class="update-check-actions">
+              <button id="show-licences-btn" type="button" class="btn-action btn-secondary" data-i18n="settings.openSource.licenses">Show licenses</button>
+              <button id="open-source-code-btn" type="button" class="btn-action btn-secondary" data-i18n="settings.openSource.source">Source code</button>
+            </div>
+          </section>
+
           <!-- Diagnostics (debug log) -->
           <details class="diagnostics-wrap" id="diagnostics-section">
             <summary data-i18n="settings.diagnostics">Diagnostics</summary>
@@ -4689,7 +4659,7 @@
               </summary>
               <div class="api-help-item-body">
                 <p data-i18n-html="prose.apiHelp.mistral.cardRequired"><strong>Credit card required. Lowest prices among major providers.</strong></p>
-                <p data-i18n="prose.apiHelp.mistral.frenchCompany">Mistral is a French AI company. Their servers are in the EU, which matters if you care about GDPR compliance or want to keep your book data out of US jurisdiction. Mistral Large 3 is their flagship model (256K context, EU-hosted), and Mistral's per-token prices are the lowest among the major providers. Whether it suits your target language is worth checking with a Preview chapter — see the language guide.</p>
+                <p data-i18n="prose.apiHelp.mistral.frenchCompany">Mistral is a French AI company. Their servers are in the EU, which matters if you care about GDPR compliance or want to keep your book data out of US jurisdiction. Mistral Large 4 is their flagship model (1M context, EU-hosted), and Mistral's per-token prices are low. Whether it suits your target language is worth checking with a Preview chapter — see the language guide.</p>
                 <p data-i18n-html="prose.apiHelp.google.howToGetKeyHeading"><strong>How to get a key:</strong></p>
                 <ol>
                   <li>Go to <button type="button" class="btn-link api-help-ext-link" data-url="https://console.mistral.ai">console.mistral.ai</button></li>
@@ -4701,7 +4671,7 @@
                 </ol>
                 <p data-i18n="prose.apiHelp.takes5min">Takes about 5 minutes.</p>
                 <p data-i18n-html="prose.apiHelp.oneThingToKnow"><strong>One thing to know:</strong></p>
-                <p data-i18n="prose.apiHelp.mistral.affordable">Mistral is very affordable. Mistral Small costs roughly $0.10–0.30 for a typical book, and Mistral Large 3 ($0.50/$1.50 per Mtok) is among the cheapest flagship models on the market. The free experiment tier exists but is heavily rate-limited and intended only for testing — not for translating full books.</p>
+                <p data-i18n="prose.apiHelp.mistral.affordable">Mistral is very affordable. Mistral Small costs roughly $0.10–0.30 for a typical book, and Mistral Large 4 ($0.70/$2.10 per Mtok) is an inexpensive flagship, though it always thinks before it answers and that is billed too. The free experiment tier exists but is heavily rate-limited and intended only for testing — not for translating full books.</p>
               </div>
             </details>
 
@@ -4785,7 +4755,6 @@
                 <tr><td>GPT-6.1 Terra <span class="price-footnote" title="Prompts over 272K tokens billed at 2× input / 1.5× output for the whole request" data-i18n="[title]pricingModal.foot.gpt5long">¶</span></td><td>OpenAI</td><td class="pricing-col-num">$1.00</td><td class="pricing-col-num">$5.00</td></tr>
                 <tr><td>GPT-6.1 Sol <span class="price-footnote" title="Prompts over 272K tokens billed at 2× input / 1.5× output for the whole request" data-i18n="[title]pricingModal.foot.gpt5long">¶</span></td><td>OpenAI</td><td class="pricing-col-num">$2.00</td><td class="pricing-col-num">$10.00</td></tr>
                 <tr><td>GPT-6.2 Sol <span class="price-footnote" title="Prompts over 272K tokens billed at 2× input / 1.5× output for the whole request" data-i18n="[title]pricingModal.foot.gpt5long">¶</span></td><td>OpenAI</td><td class="pricing-col-num">$2.00</td><td class="pricing-col-num">$10.00</td></tr>
-                <tr><td>GPT-4.1</td><td>OpenAI</td><td class="pricing-col-num">$2.00</td><td class="pricing-col-num">$8.00</td></tr>
                 <tr><td>Mistral Medium 3.5</td><td>Mistral</td><td class="pricing-col-num">$1.50</td><td class="pricing-col-num">$7.50</td></tr>
                 <tr><td>Claude Haiku 4.5</td><td>Anthropic</td><td class="pricing-col-num">$1.00</td><td class="pricing-col-num">$5.00</td></tr>
                 <tr><td>Claude Haiku 5.5 <span class="price-footnote" title="$0.10 / $0.50 per million tokens (input / output). The new tokenizer uses ~33% more tokens for the same text than Haiku 4.5. Every rate is 5× above 100K input tokens, a size a normal request does not reach." data-i18n="[title]pricingModal.foot.haiku55">*</span></td><td>Anthropic</td><td class="pricing-col-num">$0.10</td><td class="pricing-col-num">$0.50</td></tr>
@@ -4794,9 +4763,8 @@
                 <tr><td>Gemini 4 Carbon <span class="price-footnote" title="$4 / $20 per Mtok. Output is capped at 32,768 tokens per request." data-i18n="[title]pricingModal.foot.gemini4argon">◊</span></td><td>Google</td><td class="pricing-col-num">$4.00</td><td class="pricing-col-num">$20.00</td></tr>
                 <tr><td>Gemini Helium</td><td>Google</td><td class="pricing-col-num">$1.50</td><td class="pricing-col-num">$7.50</td></tr>
                 <tr><td>Gemini 3.5 Flash-Lite</td><td>Google</td><td class="pricing-col-num">$0.30</td><td class="pricing-col-num">$2.50</td></tr>
-                <tr><td>GPT-4.1 Mini</td><td>OpenAI</td><td class="pricing-col-num">$0.40</td><td class="pricing-col-num">$1.60</td></tr>
                 <tr><td>Gemini 3.1 Flash-Lite</td><td>Google</td><td class="pricing-col-num">$0.25</td><td class="pricing-col-num">$1.50</td></tr>
-                <tr><td>Mistral Large 3</td><td>Mistral</td><td class="pricing-col-num">$0.50</td><td class="pricing-col-num">$1.50</td></tr>
+                <tr><td>Mistral Large 4</td><td>Mistral</td><td class="pricing-col-num">$0.70</td><td class="pricing-col-num">$2.10</td></tr>
                 <tr><td>GPT-5.4 Nano</td><td>OpenAI</td><td class="pricing-col-num">$0.20</td><td class="pricing-col-num">$1.25</td></tr>
                 <tr><td>GPT-5.6 Luna <span class="price-footnote" title="Prompts over 272K tokens billed at 2× input / 1.5× output for the whole request" data-i18n="[title]pricingModal.foot.gpt5long">¶</span></td><td>OpenAI</td><td class="pricing-col-num">$0.20</td><td class="pricing-col-num">$1.20</td></tr>
                 <tr><td>DeepSeek V4 Pro <span class="price-footnote" title="Peak rate. DeepSeek bills by time of day and charges half this outside its two daily peak windows — see the note below for those hours in your own time." data-i18n="[title]pricingModal.foot.deepseek">†</span></td><td>DeepSeek</td><td class="pricing-col-num">$1.32</td><td class="pricing-col-num">$3.96</td></tr>
@@ -6280,18 +6248,19 @@
           </button>
         </header>
         <div class="modal-body">
-          <p class="modal-hint"><span data-i18n="whatsNew.intro">A few things changed in this update:</span></p>
+          <h3 class="whats-new-lead" data-i18n="whatsNew.openSource.title">Libyx is now open source</h3>
+          <p data-i18n="whatsNew.openSource.body">All the code behind Libyx is now public on GitHub. Anyone can read it, see how the app works, report a problem or build their own copy.</p>
+          <p data-i18n="whatsNew.openSource.same">Libyx is still free. Your books and API keys are handled the same way as before: on your computer, and with the provider you choose.</p>
+          <p><button id="whats-new-source" type="button" class="btn-action btn-primary" data-i18n="whatsNew.openSource.button">See the source code on GitHub</button></p>
+          <h4 class="whats-new-also" data-i18n="whatsNew.also">Also in this update</h4>
           <ul class="library-intro-list">
-            <li><strong data-i18n="whatsNew.chooseWhat.term">Choose what to translate</strong><span data-i18n="whatsNew.chooseWhat.desc"> — pick exactly which chapters to include and skip the cover, table of contents, endnotes, index or any section you don't need. The cost estimate now follows your selection, so leaving out a book's notes or index lowers the quote.</span></li>
-            <li><strong data-i18n="whatsNew.editGlossary.term">Edit the glossary before you translate</strong><span data-i18n="whatsNew.editGlossary.desc"> — with Auto-glossary on, tick “Review glossary before translating”. Libyx pauses after it builds the glossary (and the voice &amp; style profile) so you can rename a character, fix a term or remove an entry, then continue with one click. Your edits are applied consistently across the whole book.</span></li>
-            <li><strong data-i18n="whatsNew.batchGaps.term">Batches now fill their own gaps</strong><span data-i18n="whatsNew.batchGaps.descPre"> — when a batch finishes, the occasional block can come back untranslated. As long as only a few are missing, Libyx re-translates just those automatically, live (realtime), so the book comes out whole. Realtime isn't batch-discounted, so a handful of fixed blocks can push the final cost a little above the batch estimate. But if a large share of the book is missing (very roughly, more than half) or several chapters were cut short — a sign something went wrong — Libyx stops rather than quietly run up a big realtime bill, and hands the book to </span><strong data-i18n="whatsNew.batchGaps.recoverTerm">Recover</strong><span data-i18n="whatsNew.batchGaps.descPost"> instead.</span></li>
-            <li><strong data-i18n="whatsNew.recover.term">Recover</strong><span data-i18n="whatsNew.recover.desc"> — if a finished book still has gaps, or a batch was cut off, Recover re-attempts only the missing parts, reusing the chapters you already paid for. We've sometimes seen a model keep failing on the same passage, so Recover also lets you retry with a completely different provider or model. It's still lightly tested — books that genuinely need recovery are hard to produce on purpose — so treat it as best-effort for now.</span></li>
-            <li><strong data-i18n="whatsNew.reasoningLow.term">Reasoning models run at “Low” for translation</strong><span data-i18n="whatsNew.reasoningLow.desc"> — thinking models (Gemini Pro, OpenAI o-series, GPT-5) now use minimal thinking when translating. Translation is a transform task: extra thinking gives no reliable quality gain — a small loss in our tests — while costing several times more and running slower. The Reviewer still thinks fully.</span></li>
-            <li><strong data-i18n="whatsNew.approxEstimates.term">Estimates for thinking models are approximate</strong><span data-i18n="whatsNew.approxEstimates.desc"> — reasoning models bill their hidden “thinking” as output, and the amount varies from book to book, so their price can't be pinned down exactly in advance. The ≈ figure is a close, slightly cautious ballpark.</span></li>
+            <li><strong data-i18n="whatsNew.termEverywhere.term">Fix a term everywhere</strong><span data-i18n="whatsNew.termEverywhere.desc"> — in Compare &amp; Edit, this failed with Claude, GPT, Gemini and Mistral. It works now.</span></li>
+            <li><strong data-i18n="whatsNew.mistral.term">Mistral Large 4</strong><span data-i18n="whatsNew.mistral.desc"> — the price and the estimate are now right for the newer model, and Batch works with it again.</span></li>
+            <li><strong data-i18n="whatsNew.gpt41.term">GPT-4.1 has left the list</strong><span data-i18n="whatsNew.gpt41.desc"> — OpenAI closes it and GPT-4.1 mini on 14 January 2027. If you had chosen one of them, Libyx now uses GPT-6 Luna.</span></li>
           </ul>
         </div>
         <div class="cancel-batch-footer">
-          <button id="whats-new-gotit" class="btn-primary" data-i18n="whatsNew.gotIt">Got it</button>
+          <button id="whats-new-gotit" class="btn-secondary" data-i18n="whatsNew.gotIt">Got it</button>
         </div>
       </div>
     </dialog>
@@ -6528,6 +6497,23 @@
           </button>
         </header>
         <div id="glossary-peek-body" class="modal-body glossary-peek-body"></div>
+      </div>
+    </dialog>
+
+    <!-- Licence texts, opened from Settings. -->
+    <dialog id="licences-modal" aria-labelledby="licences-title">
+      <div class="modal-inner glossary-peek-inner">
+        <header class="modal-header">
+          <h2 id="licences-title" data-i18n="settings.openSource.modalTitle">Licenses</h2>
+          <button id="licences-close-btn" class="btn-gear" aria-label="Close" data-i18n="[aria-label]common.close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </header>
+        <div class="modal-body glossary-peek-body">
+          <pre id="licences-text" class="licences-text" tabindex="0"></pre>
+        </div>
       </div>
     </dialog>
 

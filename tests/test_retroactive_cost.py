@@ -67,11 +67,11 @@ def test_cache_savings_negative_when_only_writes() -> None:
 
 
 def test_mistral_cache_savings_uses_10_percent_rate() -> None:
-    """Mistral Large 3 auto-caches at 10% of input ($0.05/M vs $0.50/M).
+    """Mistral Large 4 auto-caches at 10% of input ($0.07/M vs $0.70/M).
     The savings on a cache hit is the difference between the would-be
     full-input cost and the actual cache_read cost.
 
-      1M cache_read × ($0.50 − $0.05) = $0.45 saved
+      1M cache_read × ($0.70 − $0.07) = $0.63 saved
 
     Mistral has no explicit cache-write directive (cache_creation_per_mtok = 0),
     so cache_creation_input_tokens isn't populated by Mistral responses.
@@ -82,7 +82,7 @@ def test_mistral_cache_savings_uses_10_percent_rate() -> None:
             # cache_creation_input_tokens absent — Mistral never reports it
         },
     }
-    expected_usd = 0.45
+    expected_usd = 0.63
     actual = compute_cache_savings_usd(usage)
     assert abs(actual - expected_usd) < 1e-6
 

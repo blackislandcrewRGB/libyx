@@ -683,7 +683,7 @@ PRICING: dict[str, ModelPricing] = {
     # input rate (per Mistral API docs, https://docs.mistral.ai/api).
     # No long-context surcharge.
     # mistral-*-latest aliases resolve to the current generation:
-    #   mistral-large-latest → mistral-large-2512 (Mistral Large 3, Dec 2025)
+    #   mistral-large-latest → mistral-large-4 (since late 2026; was Large 3)
     #   mistral-small-latest → mistral-small-2603 (Mistral Small 4, Mar 2026)
     # Prices verified May 2026 against official Mistral model docs
     # (docs.mistral.ai/models/mistral-small-4-0-26-03 and mistral-large-3-25-12).
@@ -715,10 +715,19 @@ PRICING: dict[str, ModelPricing] = {
         cache_read_per_mtok=0.15,   # 10% of input
         long_context_threshold_tokens=None,
     ),
+    # The alias moved from Large 3 to Large 4 (D-737), the same trap as Medium
+    # above: https://docs.mistral.ai/models/mistral-large-4, read 2026-12-29.
     "mistral/mistral-large-latest": ModelPricing(
+        input_per_mtok=0.70,
+        output_per_mtok=2.10,
+        cache_read_per_mtok=0.07,  # 10% of input
+        long_context_threshold_tokens=None,
+    ),
+    # Large 3 under its dated id, kept for runs that recorded it.
+    "mistral/mistral-large-2512": ModelPricing(
         input_per_mtok=0.50,
         output_per_mtok=1.50,
-        cache_read_per_mtok=0.05,  # 10% of input
+        cache_read_per_mtok=0.05,
         long_context_threshold_tokens=None,
     ),
 
@@ -876,6 +885,12 @@ _ALIAS_MAP: dict[str, str] = {
     "mistral-medium-2508":                   "mistral/mistral-medium-latest",
     "mistral/mistral-large-latest":          "mistral/mistral-large-latest",
     "mistral-large-latest":                  "mistral/mistral-large-latest",
+    "mistral/mistral-large-4":               "mistral/mistral-large-latest",
+    "mistral-large-4":                       "mistral/mistral-large-latest",
+    "mistral/mistral-large-4-0":             "mistral/mistral-large-latest",
+    "mistral-large-4-0":                     "mistral/mistral-large-latest",
+    "mistral/mistral-large-2512":            "mistral/mistral-large-2512",
+    "mistral-large-2512":                    "mistral/mistral-large-2512",
 
     # OpenAI: bare id is canonical; accept openai/-prefixed too.
     "gpt-4.1":                               "gpt-4.1",
