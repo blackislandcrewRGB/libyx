@@ -2483,7 +2483,7 @@
   "prose.termsGate.list.providerTerms": "You are responsible for complying with the terms of the AI provider whose key you use.",
   "prose.termsGate.terms.summary": "Terms of Use",
   "prose.termsGate.terms.licenseHeading": "Software license",
-  "prose.termsGate.terms.licenseBody": "A formal open-source license has not yet been chosen. Until a LICENSE file is published, no rights are granted beyond what applicable law provides for personal use of software you have lawfully obtained.",
+  "prose.termsGate.terms.licenseBody": "Libyx is free software. Its source code is published at github.com/blackislandcrewRGB/libyx under the GNU Affero General Public License, version 3 or later. The license does not cover the name Libyx or the Libyx icon.",
   "prose.termsGate.terms.warrantyHeading": "As-is, no warranty",
   "prose.termsGate.terms.warrantyBody": "The Software is provided as-is, without warranty of any kind. This does not limit rights that cannot be waived under mandatory consumer-protection law in your jurisdiction.",
   "prose.termsGate.terms.responsibilitiesHeading": "Your responsibilities",
